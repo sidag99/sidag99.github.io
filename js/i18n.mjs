@@ -32,6 +32,7 @@ export function setLang(next) {
 const PAGE_DE = {
   'Skip to content': 'Zum Inhalt springen',
   'Work': 'Erfahrung',
+  'Projects': 'Projekte',
   'Playground': 'Experimente',
   'About': 'Über mich',
   'Jump to anything <kbd>⌘ / Ctrl K</kbd>': 'Schnell springen <kbd>⌘ / Strg K</kbd>',
@@ -39,16 +40,67 @@ const PAGE_DE = {
 
   // hero
   'Full-stack engineer.<br><em>Curious by default.</em>': 'Full-Stack-Entwickler.<br><em>Neugierig aus Prinzip.</em>',
-  'I’m Siddharth. I spent four years shipping a Jira-integrated SaaS product in Java, TypeScript and Vue.js. Now I build applied and agentic AI while studying Data Science at TU&nbsp;Darmstadt.':
-    'Ich bin Siddharth. Vier Jahre lang habe ich ein in Jira integriertes SaaS-Produkt mit Java, TypeScript und Vue.js entwickelt. Heute studiere ich Data Science an der TU&nbsp;Darmstadt und baue Anwendungen mit angewandter und agentischer KI.',
+  'I’m Siddharth. I spent four years shipping a Jira-integrated SaaS product in Java, TypeScript and Vue.js. Now I build applied and agentic AI while studying Data Science at TU&nbsp;Darmstadt. In December 2026 two of my hackathon teams won awards, with a robot arm that hands over tools and a safety assistant for wind-farm crews.':
+    'Ich bin Siddharth. Vier Jahre lang habe ich ein in Jira integriertes SaaS-Produkt mit Java, TypeScript und Vue.js entwickelt. Heute studiere ich Data Science an der TU&nbsp;Darmstadt und baue Anwendungen mit angewandter und agentischer KI. Im Dezember 2026 haben zwei meiner Hackathon-Teams Preise gewonnen, mit einem Roboterarm, der Werkzeug anreicht, und einem Sicherheitsassistenten für Windpark-Teams.',
   'Open to Werkstudent roles and internships in Germany': 'Offen für Werkstudentenstellen und Praktika in Deutschland',
   'Explore my work': 'Meine Arbeit ansehen',
   'Enter the playground': 'Zu den Experimenten',
   'Download résumé ↓': 'Lebenslauf herunterladen (EN) ↓',
   'THE PERSONAL LAB': 'DAS PERSÖNLICHE LABOR',
   'BUILD': 'BAUEN',
-  'EXPLORE': 'ENTDECKEN',
-  'ITERATE': 'VERBESSERN',
+  'TEST': 'TESTEN',
+  'SHIP': 'RELEASE',
+  'AI': 'KI',
+  // hero variants
+  'AI SUGGESTS': 'KI SCHLÄGT VOR',
+  'Start the blade check at 09:00': 'Blattprüfung um 09:00 starten',
+  'Start the blade check at 13:00': 'Blattprüfung um 13:00 starten',
+  'CODE DECIDES · RULES': 'CODE ENTSCHEIDET · REGELN',
+  'Wind ≤ 12 m/s': 'Wind ≤ 12 m/s',
+  'Gusts ≤ 15 m/s': 'Böen ≤ 15 m/s',
+  'Lightning: none': 'Blitz: keiner',
+  '8 m/s': '8 m/s',
+  '11 m/s': '11 m/s',
+  '10 m/s': '10 m/s',
+  '19 m/s': '19 m/s',
+  'none': 'keiner',
+  'GO': 'GO',
+  'NO-GO': 'NO-GO',
+  'task starts': 'Aufgabe startet',
+  'held · next safe window 15:00': 'angehalten · nächstes Fenster 15:00',
+  'Export report': 'Bericht exportieren',
+  'Vue · UI': 'Vue · UI',
+  'Java · API': 'Java · API',
+  'SQL query': 'SQL-Abfrage',
+  'Vue · render': 'Vue · Rendern',
+  'time →': 'Zeit →',
+  '−40%': '−40%',
+  'one click, traced end to end': 'ein Klick, durchgehend verfolgt',
+  'after the query rewrite: −40%': 'nach neuer Abfrage: −40%',
+  // hero variants end
+  // hero more
+  'main': 'main',
+  'feature/export': 'feature/export',
+  'feature/search': 'feature/search',
+  'CI ✓': 'CI ✓',
+  'CI ✗': 'CI ✗',
+  'deployed v1.4': 'ausgeliefert v1.4',
+  'PLAN': 'PLANEN',
+  'DESIGN': 'ENTWURF',
+  'CODE': 'CODE',
+  // hero more end
+  // hero arm
+  'BUG': 'FEHLER',
+  'FEATURE': 'FEATURE',
+  'CHORE': 'WARTUNG',
+  'FIX': 'BEHEBEN',
+  'LATER': 'SPÄTER',
+  'BACKLOG': 'BACKLOG',
+  'DEBUG': 'DEBUG',
+  'TEST ✗': 'TESTEN ✗',
+  'TEST ✓': 'TESTEN ✓',
+  'v1.4': 'v1.4',
+  // hero arm end
   'IDEAS ↔ EXPERIMENTS ↔ SOFTWARE': 'IDEEN ↔ EXPERIMENTE ↔ SOFTWARE',
 
   // work
@@ -105,15 +157,63 @@ const PAGE_DE = {
   '3 days': '3 Tage',
   '16–18 Oct 2026': '16.–18. Okt 2026',
   'Run it on toy data': 'Mit Spieldaten ausprobieren',
+  'Source on GitHub ↗': 'Quellcode auf GitHub ↗',
   'Agent is asked: <b>“What happened to order 12345?”</b>': 'Der Agent wird gefragt: <b>„Was ist mit Bestellung 12345 passiert?“</b>',
 
   'This example shows the script and its result. The browser demo measures a separate comparison using generated data.':
     'Dieses Beispiel zeigt das Skript und sein Ergebnis. Die Browser-Demo misst einen separaten Vergleich mit erzeugten Daten.',
 
+  // recent projects
+  'Recent projects': 'Aktuelle Projekte',
+  'Oct 2026 · Black Forest Hackathon, challenge by KOCH Freiburg GmbH · 5th of 14': 'Okt 2026 · Black Forest Hackathon, Aufgabe von KOCH Freiburg GmbH · Platz 5 von 14',
+  'Code Mode for AnythingMCP.': 'Code Mode für AnythingMCP.',
+  'A sandbox for AnythingMCP, an open-source MCP gateway. Instead of pulling whole tables into its context, the agent writes a short script that runs next to the data in an isolated V8 sandbox, and only the answer goes back: 41 bytes instead of 1.69 MB on one benchmark query. The sandbox gets the user’s own permissions and nothing more. I broke down the challenge with the team, steered the build and debugged it to a working demo.': 'Eine Sandbox für AnythingMCP, ein Open-Source-MCP-Gateway. Statt ganze Tabellen in seinen Kontext zu laden, schreibt der Agent ein kurzes Skript, das in einer isolierten V8-Sandbox direkt bei den Daten läuft, und nur die Antwort geht zurück: 41 Bytes statt 1,69 MB bei einer Benchmark-Abfrage. Die Sandbox bekommt genau die Rechte des Nutzers, mehr nicht. Ich habe die Aufgabe mit dem Team zerlegt, die Umsetzung gesteuert und sie bis zur funktionierenden Demo debuggt.',
+  'Team of 5 · 3 days · ': 'Fünferteam · 3 Tage · ',
+  'Try it on toy data': 'Mit Spieldaten ausprobieren',
+  'Agent sandbox': 'Agenten-Sandbox',
+  'Raw tool output': 'Rohe Tool-Ausgabe',
+  '1.69 MB': '1,69 MB',
+  '41 B': '41 B',
+  'Code Mode': 'Code Mode',
+  'Keep the data out.': 'Daten draußen lassen.',
+  'A small version of Code Mode for AnythingMCP, my team’s Black Forest Hackathon project. Ask an agent about toy orders and compare what reaches the model: whole tables, or the one answer a short script returns.': 'Eine kleine Version von Code Mode für AnythingMCP, dem Projekt meines Teams beim Black Forest Hackathon. Stellen Sie einem Agenten Fragen zu Spiel-Bestellungen und vergleichen Sie, was beim Modell ankommt: ganze Tabellen oder die eine Antwort, die ein kurzes Skript liefert.',
+  'Six things to try, starting with two of my hackathon projects. No accounts, no setup.': 'Sechs Dinge zum Ausprobieren, zuerst zwei meiner Hackathon-Projekte. Kein Konto, keine Einrichtung.',
+  'JavaScript': 'JavaScript',
+  'MCP': 'MCP',
+  'V8 sandbox': 'V8-Sandbox',
+  'AI agents': 'KI-Agenten',
+  '0 / 6 experiments explored · Pick one to get started.': '0 / 6 Experimente ausprobiert · Wählen Sie eins aus.',
+  'Robots, safety rules<br>and <em>local AI.</em>': 'Roboter, Sicherheitsregeln<br>und <em>lokale KI.</em>',
+  'Three hackathon projects from autumn 2026, two of them with awards, and a browser extension that runs its AI model on the device.': 'Drei Hackathon-Projekte aus dem Herbst 2026, zwei davon ausgezeichnet, und eine Browser-Erweiterung, deren KI-Modell auf dem Gerät läuft.',
+  'Dec 2026 · KA:IGNITE Hardware Hackathon, KIT nova · 3rd place, Robotics': 'Dez 2026 · KA:IGNITE Hardware Hackathon, KIT nova · 3. Platz, Robotik',
+  'A robot arm that hands you the tool.': 'Ein Roboterarm, der Ihnen das Werkzeug reicht.',
+  'Ask for a tool by voice. The arm finds it on a cluttered table, picks it up and lets go only when a hand is under it. I led arm control, voice and the safety layer: the arm moves only while a fresh “safe” signal is present, and AI only perceives while plain code makes every motion decision.':
+    'Man verlangt ein Werkzeug per Sprache. Der Arm findet es auf einem vollen Tisch, greift es und lässt erst los, wenn eine Hand darunter ist. Ich habe Armsteuerung, Sprachsteuerung und die Sicherheitsschicht verantwortet: Der Arm bewegt sich nur, solange ein frisches „sicher“-Signal anliegt, und KI nimmt nur wahr, während einfacher Code jede Bewegung entscheidet.',
+  'Team of 4 · 48 hours · about 90 tests on a simulated arm · <a class="link" href="https://github.com/sidag99/ka-ignite-piezo-pizza" rel="noopener">Source on GitHub ↗</a>': 'Viererteam · 48 Stunden · rund 90 Tests an einem simulierten Arm · <a class="link" href="https://github.com/sidag99/ka-ignite-piezo-pizza" rel="noopener">Quellcode auf GitHub ↗</a>',
+  'Dec 2026 · HackSTEM, challenge by Siemens Energy · Most Innovative Use of AI': 'Dez 2026 · HackSTEM, Aufgabe von Siemens Energy · Most Innovative Use of AI',
+  'SafeWindow: can this task go ahead?': 'SafeWindow: Kann diese Arbeit stattfinden?',
+  'An assistant for wind-farm crews that answers GO, DELAY or NO-GO for a field task, with the reason and the next safe window. I built its core: a rule engine that checks 7 weather limits at every forecast step and also runs on the phone, offline, at the turbine. AI explains the verdict and understands spoken questions. It never makes the safety call.':
+    'Ein Assistent für Windpark-Teams, der für eine Außenarbeit GO, DELAY oder NO-GO meldet, mit Begründung und dem nächsten sicheren Zeitfenster. Ich habe den Kern gebaut: eine Regel-Engine, die bei jedem Prognoseschritt 7 Wettergrenzen prüft und auch offline auf dem Handy an der Anlage läuft. KI erklärt das Ergebnis und versteht gesprochene Fragen. Die Sicherheitsentscheidung trifft sie nie.',
+  'Team of 3, online · Site supervisor keeps the final say': 'Dreierteam, online · Die Standortleitung hat das letzte Wort',
+  'Team of 3, online · Site supervisor keeps the final say · ': 'Dreierteam, online · Die Standortleitung hat das letzte Wort · ',
+  'Try the demo': 'Demo ausprobieren',
+  '2026 · Browser extension': '2026 · Browser-Erweiterung',
+  'Intent: YouTube, with purpose.': 'Intent: YouTube mit Absicht.',
+  'A Chrome and Edge extension that ranks YouTube recommendations by what you came to do, with filters for Shorts and clickbait and a daily time budget. A small embedding model runs inside the extension, so there is no account, server or API key.':
+    'Eine Erweiterung für Chrome und Edge, die YouTube-Empfehlungen danach ordnet, wofür man gekommen ist, mit Filtern für Shorts und Clickbait und einem täglichen Zeitbudget. Ein kleines Embedding-Modell läuft in der Erweiterung selbst, also ohne Konto, Server oder API-Schlüssel.',
+  '<a class="link" href="https://github.com/sidag99/intent-youtube" rel="noopener">Source on GitHub ↗</a>': '<a class="link" href="https://github.com/sidag99/intent-youtube" rel="noopener">Quellcode auf GitHub ↗</a>',
+  '<strong>Most Innovative Use of AI · HackSTEM 2026</strong><br>For SafeWindow, a safety assistant for wind-farm crews, on a challenge set by Siemens Energy.':
+    '<strong>Most Innovative Use of AI · HackSTEM 2026</strong><br>Für SafeWindow, einen Sicherheitsassistenten für Windpark-Teams, zu einer Aufgabe von Siemens Energy.',
+
   // playground
   'Small experiments,<br><em>run in your browser.</em>': 'Kleine Experimente,<br><em>direkt im Browser.</em>',
-  'Four things to try, from the request timing behind my backend work to two game bots that explain their moves. No accounts, no setup.':
-    'Vier Dinge zum Ausprobieren, vom Request-Timing hinter meiner Backend-Arbeit bis zu zwei Spiel-Bots, die ihre Züge erklären. Ohne Konto, ohne Einrichtung.',
+  'Five things to try, from the request timing behind my backend work to a wind-farm safety check. No accounts, no setup.':
+    'Fünf Experimente, vom Timing der Anfragen aus meiner Backend-Arbeit bis zu einer Sicherheitsprüfung für Windparks. Ohne Konto, ohne Einrichtung.',
+  'Safety rules': 'Sicherheitsregeln',
+  'Can this task go ahead?': 'Kann die Arbeit beginnen?',
+  'A small version of SafeWindow, my team’s award-winning HackSTEM project. Check a wind-farm task against sample forecast days. Plain code makes the call, no AI.':
+    'Eine kleine Version von SafeWindow, dem ausgezeichneten HackSTEM-Projekt meines Teams. Prüfen Sie eine Windpark-Aufgabe an Beispiel-Prognosetagen. Die Entscheidung trifft einfacher Code, keine KI.',
+  'Check a task': 'Aufgabe prüfen',
   'Systems': 'Systeme',
   'Where does the waiting happen?': 'Wo entsteht die Wartezeit?',
   'Change the workload and request strategy, then watch an interface get its data.': 'Ändern Sie Datenmenge und Request-Strategie und sehen Sie zu, wie eine Oberfläche ihre Daten lädt.',
@@ -140,12 +240,14 @@ const PAGE_DE = {
   'I like the part of engineering where a product gets noticeably better for the people using it.': 'Mich reizt der Teil der Entwicklung, in dem ein Produkt für seine Nutzer spürbar besser wird.',
   'A page that loads faster, a migration nobody has to think about afterwards, an AI feature that saves someone real work instead of just demoing well. That’s what four years on AIO Tests taught me to care about.':
     'Eine Seite, die schneller lädt, eine Migration, über die danach niemand mehr nachdenken muss, eine KI-Funktion, die echte Arbeit spart, statt nur in der Demo zu glänzen. Darauf zu achten, haben mich vier Jahre an AIO Tests gelehrt.',
-  'Today I’m doing an MSc in Computer Science with a Data Science focus at TU&nbsp;Darmstadt, and exploring applied and agentic AI alongside it. I also love hackathons: an unfamiliar problem, a new team and a deadline measured in days. So far they’ve had me build everything from a gesture-controlled ATM PIN pad to a sandbox for AI agents.':
-    'Heute mache ich meinen Master in Informatik mit Schwerpunkt Data Science an der TU&nbsp;Darmstadt und beschäftige mich nebenher mit angewandter und agentischer KI. Außerdem liebe ich Hackathons: ein unbekanntes Problem, ein neues Team und eine Deadline, die in Tagen gemessen wird. Dabei habe ich schon alles Mögliche gebaut, von einer gestengesteuerten PIN-Eingabe für Geldautomaten bis zu einer Sandbox für KI-Agenten.',
+  'Today I’m doing an MSc in Computer Science with a Data Science focus at TU&nbsp;Darmstadt, and exploring applied and agentic AI alongside it. I also love hackathons: an unfamiliar problem, a new team and a deadline measured in days. So far they’ve had me build everything from a gesture-controlled ATM PIN pad to a sandbox for AI agents and a robot arm that hands over tools.':
+    'Heute mache ich meinen Master in Informatik mit Schwerpunkt Data Science an der TU&nbsp;Darmstadt und beschäftige mich nebenher mit angewandter und agentischer KI. Außerdem liebe ich Hackathons: ein unbekanntes Problem, ein neues Team und eine Deadline, die in Tagen gemessen wird. Dabei habe ich schon alles Mögliche gebaut, von einer gestengesteuerten PIN-Eingabe für Geldautomaten über eine Sandbox für KI-Agenten bis zu einem Roboterarm, der Werkzeug anreicht.',
   'The full story, in one PDF ↓': 'Die ganze Geschichte als PDF (Englisch) ↓',
   '<strong>Winning ATM authentication prototype · Smart India Hackathon 2020</strong><br>First place for NCR Corporation’s problem statement NH447, with an ATM PIN entry system controlled by hand gestures.':
     '<strong>Siegerprototyp zur Authentifizierung am Geldautomaten · Smart India Hackathon 2020</strong><br>Erster Platz für die Aufgabe NH447 von NCR Corporation, mit einer PIN-Eingabe für Geldautomaten, die per Handgesten gesteuert wird.',
   'Along the way': 'Mein Weg',
+  'Three hackathons': 'Drei Hackathons',
+  'HackSTEM, Most Innovative Use of AI · KA:IGNITE, 3rd in Robotics · Black Forest, 5th of 14': 'HackSTEM, Preis für den innovativsten KI-Einsatz · KA:IGNITE, 3. Platz Robotik · Black Forest, 5. von 14',
   '2025 — now': '2025 — heute',
   'MSc, Computer Science': 'M.Sc. Informatik',
   'TU Darmstadt · Data Science focus': 'TU Darmstadt · Schwerpunkt Data Science',

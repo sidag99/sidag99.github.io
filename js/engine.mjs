@@ -332,13 +332,23 @@ export function runCodeQuestion(q, tools) {
 const answers = [
   {
     keys: /\b(hackathon\w*)\b/i,
-    en: 'Siddharth enjoys hackathons: an unfamiliar problem, a new team and a few days to solve it. His team won first place for NCR Corporation’s problem statement at Smart India Hackathon 2020 with a hand-gesture-based ATM PIN entry system. At the Black Forest Hackathon 2026 his team built Code Mode, a sandbox that lets AI agents answer questions without pulling whole tables into the prompt, and placed 5th of 14.',
-    de: 'Siddharth mag Hackathons: ein unbekanntes Problem, ein neues Team und ein paar Tage Zeit. Beim Smart India Hackathon 2020 gewann sein Team den ersten Platz für die Aufgabe von NCR Corporation, mit einer PIN-Eingabe für Geldautomaten per Handgesten. Beim Black Forest Hackathon 2026 baute sein Team Code Mode, eine Sandbox, mit der KI-Agenten Fragen beantworten, ohne ganze Tabellen in den Prompt zu laden, und belegte Platz 5 von 14.'
+    en: 'Siddharth enjoys hackathons: an unfamiliar problem, a new team and a few days to solve it. His team won first place for NCR Corporation’s problem statement at Smart India Hackathon 2020 with a hand-gesture-based ATM PIN entry system. At the Black Forest Hackathon 2026 his team built Code Mode, a sandbox that lets AI agents answer questions without pulling whole tables into the prompt, and placed 5th of 14. In December 2026 his team won Most Innovative Use of AI at HackSTEM for SafeWindow, a safety assistant for wind-farm crews (challenge by Siemens Energy), and placed 3rd in the Robotics Challenge at KA:IGNITE (KIT nova, Karlsruhe) with a robot arm that hands over tools.',
+    de: 'Siddharth mag Hackathons: ein unbekanntes Problem, ein neues Team und ein paar Tage Zeit. Beim Smart India Hackathon 2020 gewann sein Team den ersten Platz für die Aufgabe von NCR Corporation, mit einer PIN-Eingabe für Geldautomaten per Handgesten. Beim Black Forest Hackathon 2026 baute sein Team Code Mode, eine Sandbox, mit der KI-Agenten Fragen beantworten, ohne ganze Tabellen in den Prompt zu laden, und belegte Platz 5 von 14. Im Dezember 2026 gewann sein Team bei HackSTEM den Preis „Most Innovative Use of AI“ für SafeWindow, einen Sicherheitsassistenten für Windpark-Teams (Aufgabe von Siemens Energy), und belegte bei KA:IGNITE (KIT nova, Karlsruhe) den 3. Platz in der Robotik-Challenge mit einem Roboterarm, der Werkzeug anreicht.'
   },
   {
     keys: /\b(agent\w*|agentic|mcp|code mode|sandbox|black forest)\b/i,
     en: 'At the Black Forest Hackathon (Oct 2026) Siddharth’s team of five built Code Mode for AnythingMCP, an open-source MCP gateway. Instead of pulling whole tables into the model’s context, the agent writes a short script that runs in an isolated V8 sandbox next to the data, and only the answer goes back. On one query that was 41 bytes instead of 1.69 MB. They placed 5th of 14. Siddharth broke down the challenge, steered the build (much of it written with AI coding agents) and debugged it to a working demo.',
     de: 'Beim Black Forest Hackathon (Okt 2026) hat Siddharths Fünferteam Code Mode für AnythingMCP gebaut, ein Open-Source-MCP-Gateway. Statt ganze Tabellen in den Kontext des Modells zu laden, schreibt der Agent ein kurzes Skript, das in einer isolierten V8-Sandbox direkt bei den Daten läuft; nur die Antwort geht zurück. Bei einer Abfrage waren das 41 Bytes statt 1,69 MB. Das Team wurde Fünfter von 14. Siddharth hat die Aufgabe analysiert, die Umsetzung gesteuert (vieles davon mit KI-Coding-Agenten geschrieben) und sie bis zur funktionierenden Demo debuggt.'
+  },
+  {
+    keys: /\b(robot\w*|roboter\w*|arm|ka:?ignite|ignite|kit|karlsruhe)\b/i,
+    en: 'At the KA:IGNITE Hardware Hackathon (KIT nova, Karlsruhe, Dec 2026) Siddharth’s team of four built a robot arm that finds a requested tool on a table, picks it up and hands it over on a voice command, in about 48 hours. They placed 3rd in the Robotics Challenge. He led arm control, voice and the safety layer: the arm moves only while a fresh “safe” signal is present, and AI models only perceive while plain code makes every motion decision.',
+    de: 'Beim KA:IGNITE Hardware Hackathon (KIT nova, Karlsruhe, Dez 2026) hat Siddharths Viererteam in rund 48 Stunden einen Roboterarm gebaut, der ein gewünschtes Werkzeug auf dem Tisch findet, greift und auf Sprachbefehl übergibt. Das Team wurde Dritter in der Robotik-Challenge. Er hat Armsteuerung, Sprachsteuerung und die Sicherheitsschicht verantwortet: Der Arm bewegt sich nur, solange ein frisches „sicher“-Signal anliegt, und KI-Modelle nehmen nur wahr, während einfacher Code jede Bewegung entscheidet.'
+  },
+  {
+    keys: /\b(safewindow|safety|sicherheit\w*|siemens|wind\w*|hackstem)\b/i,
+    en: 'At HackSTEM (Dec 2026, challenge by Siemens Energy) Siddharth’s team of three won Most Innovative Use of AI with SafeWindow, an assistant that tells wind-farm crews whether a field task can go ahead now, later or not at all. He built its core: a rule engine that checks 7 weather limits at every forecast step and also runs offline on the phone. AI explains the verdict and understands questions; it never makes the safety call. A small version runs in the playground on this page.',
+    de: 'Bei HackSTEM (Dez 2026, Aufgabe von Siemens Energy) hat Siddharths Dreierteam mit SafeWindow den Preis „Most Innovative Use of AI“ gewonnen: ein Assistent, der Windpark-Teams sagt, ob eine Außenarbeit jetzt, später oder gar nicht stattfinden kann. Er hat den Kern gebaut: eine Regel-Engine, die bei jedem Prognoseschritt 7 Wettergrenzen prüft und auch offline auf dem Handy läuft. KI erklärt das Ergebnis und versteht Fragen; die Sicherheitsentscheidung trifft sie nie. Eine kleine Version läuft im Experimente-Bereich dieser Seite.'
   },
   {
     keys: /\b(contact|email|e-mail|hire|hiring|job|role|werkstudent\w*|working student|intern\w*|opportunit\w*|available|reach|kontakt\w*|praktik\w*|verfügbar|erreich\w*|bewerb\w*|einstellen|anstellung|stellenangebot\w*)\b/i,
@@ -352,8 +362,8 @@ const answers = [
   },
   {
     keys: /\b(skill|skills|stack|tool|tools|language|languages|java|vue|typescript|react|backend|frontend|fähigkeit\w*|kenntnis\w*|technologie\w*|sprachen?|programmier\w*|werkzeug\w*)\b/i,
-    en: 'His core stack is Vue.js, TypeScript, JavaScript and Java, with SQL and Querydsl on the backend. His résumé also lists C++, React, HTML/CSS, Atlassian APIs, OpenAI and Azure AI. He speaks English (C1) and is learning German (B1).',
-    de: 'Sein Kern-Stack sind Vue.js, TypeScript, JavaScript und Java, im Backend dazu SQL und Querydsl. In seinem Lebenslauf stehen außerdem C++, React, HTML/CSS, Atlassian-APIs, OpenAI und Azure AI. Er spricht Englisch (C1) und lernt Deutsch (B1).'
+    en: 'His core stack is Vue.js, TypeScript, JavaScript and Java, with SQL and Querydsl on the backend. His résumé also lists Python, FastAPI, C++, React, HTML/CSS, Atlassian APIs, OpenAI, Azure AI and local models through Ollama and ONNX Runtime. He speaks English (C1) and is learning German (B1).',
+    de: 'Sein Kern-Stack sind Vue.js, TypeScript, JavaScript und Java, im Backend dazu SQL und Querydsl. In seinem Lebenslauf stehen außerdem Python, FastAPI, C++, React, HTML/CSS, Atlassian-APIs, OpenAI, Azure AI und lokale Modelle über Ollama und ONNX Runtime. Er spricht Englisch (C1) und lernt Deutsch (B1).'
   },
   {
     keys: /\b(educat\w*|study|studies|student|university|degree|master\w*|msc|bachelor|studi\w*|universit\w*|hochschule|abschluss|ausbildung)\b/i,
@@ -361,14 +371,14 @@ const answers = [
     de: 'Siddharth macht seinen Master in Informatik mit Schwerpunkt Data Science an der Technischen Universität Darmstadt (seit 2025). Davor hat er einen B.E. in Computer Engineering am Thapar Institute of Engineering & Technology abgeschlossen (2017–2021).'
   },
   {
-    keys: /\b(project\w*|robot|hardware|printer|ar|experiment\w*|game\w*|projekt\w*|roboter|drucker|spiel\w*)\b/i,
-    en: 'Recent: Code Mode, an agent sandbox for AnythingMCP (Black Forest Hackathon 2026). Earlier: an IoT-connected 3D printer with Raspberry Pi and OctoPi (2021), an autonomous delivery bot with Arduino, ESP8266 and Firebase (2020), and AR Architect, an Android AR app built with Unity and Vuforia (2019). The games on this page were built for the portfolio with help from AI coding assistants.',
-    de: 'Aktuell: Code Mode, eine Agenten-Sandbox für AnythingMCP (Black Forest Hackathon 2026). Früher: ein vernetzter 3D-Drucker mit Raspberry Pi und OctoPi (2021), ein autonomer Lieferroboter mit Arduino, ESP8266 und Firebase (2020) und AR Architect, eine Android-AR-App mit Unity und Vuforia (2019). Die Spiele auf dieser Seite sind mit Hilfe von KI-Coding-Tools für das Portfolio entstanden.'
+    keys: /\b(project\w*|printer|ar|experiment\w*|game\w*|hardware|intent|youtube|extension|projekt\w*|drucker|spiel\w*|erweiterung)\b/i,
+    en: 'Recent: a tool hand-over robot arm (KA:IGNITE 2026, 3rd place), SafeWindow, a safety assistant for wind-farm crews (HackSTEM 2026, Most Innovative Use of AI), Code Mode, an agent sandbox for AnythingMCP (Black Forest Hackathon 2026), and Intent, a browser extension that ranks YouTube by what you came to do. Earlier: an IoT-connected 3D printer with Raspberry Pi and OctoPi (2021), an autonomous delivery bot with Arduino, ESP8266 and Firebase (2020), and AR Architect, an Android AR app built with Unity and Vuforia (2019). The games on this page were built for the portfolio with help from AI coding assistants.',
+    de: 'Aktuell: ein Roboterarm, der Werkzeug anreicht (KA:IGNITE 2026, 3. Platz), SafeWindow, ein Sicherheitsassistent für Windpark-Teams (HackSTEM 2026, Most Innovative Use of AI), Code Mode, eine Agenten-Sandbox für AnythingMCP (Black Forest Hackathon 2026), und Intent, eine Browser-Erweiterung, die YouTube nach dem eigentlichen Vorhaben ordnet. Früher: ein vernetzter 3D-Drucker mit Raspberry Pi und OctoPi (2021), ein autonomer Lieferroboter mit Arduino, ESP8266 und Firebase (2020) und AR Architect, eine Android-AR-App mit Unity und Vuforia (2019). Die Spiele auf dieser Seite sind mit Hilfe von KI-Coding-Tools für das Portfolio entstanden.'
   },
   {
     keys: /\b(award|achievement|win|winner|sih|smart india|auszeichnung\w*|preis\w*|gewonnen|sieg\w*|erfolg\w*)\b/i,
-    en: 'Siddharth’s team won first place for problem statement NH447 (NCR Corporation) at Smart India Hackathon 2020 with a hand-gesture-based ATM PIN entry system.',
-    de: 'Siddharths Team hat beim Smart India Hackathon 2020 den ersten Platz für die Aufgabe NH447 (NCR Corporation) gewonnen, mit einer PIN-Eingabe für Geldautomaten, die per Handgesten gesteuert wird.'
+    en: 'Siddharth’s team won Most Innovative Use of AI at HackSTEM 2026 (challenge by Siemens Energy) and placed 3rd in the Robotics Challenge at KA:IGNITE 2026. Earlier, his team won first place for problem statement NH447 (NCR Corporation) at Smart India Hackathon 2020 with a hand-gesture-based ATM PIN entry system.',
+    de: 'Siddharths Team hat bei HackSTEM 2026 den Preis „Most Innovative Use of AI“ gewonnen (Aufgabe von Siemens Energy) und bei KA:IGNITE 2026 den 3. Platz in der Robotik-Challenge belegt. Davor hat sein Team beim Smart India Hackathon 2020 den ersten Platz für die Aufgabe NH447 (NCR Corporation) gewonnen, mit einer PIN-Eingabe für Geldautomaten, die per Handgesten gesteuert wird.'
   },
   {
     keys: /\b(experience|work|build|built|career|navarambh|aio|jira|about|who|siddharth|test\w*|sdet|erfahrung\w*|beruf\w*|arbeit\w*|karriere|werdegang)\b/i,
@@ -390,4 +400,33 @@ export function resumeAnswer(question, lang = 'en') {
   const l = lang === 'de' ? 'de' : 'en';
   if (/^\s*(hello|hi|hey|hallo|moin|servus|guten (tag|morgen|abend))\b/i.test(question)) return GREETING[l];
   return answers.find(a => a.keys.test(question))?.[l] ?? UNKNOWN[l];
+}
+
+/* ---------- SafeWindow: GO / DELAY / NO-GO for a wind-farm task ---------- */
+// A small copy of the rule check from my HackSTEM project. Plain code decides: every limit is tested at
+// every 10-minute step, a missing value never passes, and a window is never split. No AI involved.
+export const SW_STEPS = 54; // 08:00–17:00 UTC working hours, 10-minute steps
+export const swTime = i => `${String(8 + Math.floor(i / 6)).padStart(2, '0')}:${(i % 6) * 10 || '00'}`;
+
+function swRuleOk([, op, limit], v) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return false;
+  return op === 'le' ? v <= limit : op === 'lt' ? v < limit : op === 'ge' ? v >= limit : op === 'gt' ? v > limit : false;
+}
+
+export function swCheck(day, task, start) {
+  const n = Math.ceil(task.duration / 10);
+  const ok = Array.from({ length: SW_STEPS }, (_, i) => task.rules.every(r => swRuleOk(r, day[r[0]]?.[i])));
+  const fits = s => s + n <= SW_STEPS && ok.slice(s, s + n).every(Boolean);
+  const failed = [], seen = new Set();
+  for (let i = start; i < start + n; i++) {
+    if (i >= SW_STEPS) { if (!seen.has('hours')) { seen.add('hours'); failed.push({ variable: '__outside_hours__', step: i }); } continue; }
+    for (const r of task.rules) {
+      const key = `${r[0]}:${r[1]}`;
+      if (!seen.has(key) && !swRuleOk(r, day[r[0]][i])) { seen.add(key); failed.push({ variable: r[0], op: r[1], limit: r[2], value: day[r[0]][i], step: i }); }
+    }
+  }
+  const window = s => ({ start: s, end: s + n });
+  if (fits(start)) return { verdict: 'GO', window: window(start), failed: [], ok, n };
+  for (let s = start + 1; s + n <= SW_STEPS; s++) if (fits(s)) return { verdict: 'DELAY', window: window(s), failed, ok, n };
+  return { verdict: 'NO-GO', window: null, failed, ok, n };
 }

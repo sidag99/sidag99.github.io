@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   botMove, outcome, humanMoves, findPath, resumeAnswer, requestModel,
-  C4, c4Empty, c4Think, c4WinLine, CODE_QUESTIONS, makeShopData, makeShopTools, runCodeQuestion, rawPayload
+  C4, c4Empty, c4Think, c4WinLine, CODE_QUESTIONS, makeShopData, makeShopTools, runCodeQuestion, rawPayload,
+  swCheck, swTime, SW_STEPS
 } from '../js/engine.mjs';
+import { SW_DAYS, SW_TASKS } from '../js/safewindow-data.mjs';
 
 test('optimal tic-tac-toe bot never loses against any human move sequence', () => {
   let endings = 0;
@@ -136,4 +138,36 @@ test('assistant understands German questions and answers in German', () => {
   assert.match(resumeAnswer('Hallo', 'de'), /Lebenslauf-Assistent/);
   assert.match(resumeAnswer('Wie hoch ist sein Gehalt?', 'de'), /keine verlässliche Antwort/);
   assert.match(resumeAnswer('Education', 'de'), /Technischen Universität/);
+});
+
+test('SafeWindow check gives GO, DELAY and NO-GO on recorded forecasts', () => {
+  const day = id => SW_DAYS.find(d => d.id === id), task = name => SW_TASKS.find(t => t.name === name);
+  assert.equal(SW_DAYS.length, 6);
+  for (const d of SW_DAYS) for (const t of SW_TASKS) for (const k of t.rules.map(r => r[0])) assert.equal(d[k].length, SW_STEPS);
+  assert.equal(swTime(0), '08:00'); assert.equal(swTime(53), '16:50');
+
+  const go = swCheck(day('s5a1'), task('Blade replacement'), 0);
+  assert.equal(go.verdict, 'GO'); assert.deepEqual(go.window, { start: 0, end: 30 }); assert.deepEqual(go.failed, []);
+
+  // Humid morning: inspection waits until 10:20, when humidity drops under 95 %.
+  const delay = swCheck(day('s6a2'), task('Tower/nacelle inspection'), 0);
+  assert.equal(delay.verdict, 'DELAY'); assert.deepEqual(delay.window, { start: 14, end: 26 });
+  assert.deepEqual(delay.failed.map(f => f.variable), ['r_100m']);
+
+  // Rain, blade ice and humidity all day: no window fits.
+  const nogo = swCheck(day('s6a1'), task('Tower/nacelle inspection'), 0);
+  assert.equal(nogo.verdict, 'NO-GO'); assert.equal(nogo.window, null);
+  assert.deepEqual(nogo.failed.map(f => f.variable).sort(), ['ia_bld1', 'r_100m', 'tp_mmh']);
+});
+
+test('SafeWindow check fails safe on late starts and missing values', () => {
+  const t = SW_TASKS.find(x => x.name === 'Tower/nacelle inspection');
+  const d = SW_DAYS.find(x => x.id === 's5a1');
+  const late = swCheck(d, t, SW_STEPS - 6); // 16:00 start, 2 h task runs past 17:00
+  assert.notEqual(late.verdict, 'GO');
+  assert.ok(late.failed.some(f => f.variable === '__outside_hours__'));
+  const holey = { ...d, ws_100m: d.ws_100m.map((v, i) => (i === 3 ? null : v)) };
+  const r = swCheck(holey, t, 0);
+  assert.equal(r.ok[3], false);
+  assert.notEqual(r.verdict, 'GO');
 });

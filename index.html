@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f3ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131b17" media="(prefers-color-scheme: dark)">
 <title>Siddharth Agarwal · Engineer & personal lab</title>
-<meta name="description" content="Full-stack engineer (Java, TypeScript, Vue.js) working on applied and agentic AI. MSc Computer Science student at TU Darmstadt, open to Werkstudent roles and internships. Explore my work, a Code Mode demo and a playground of in-browser experiments.">
+<meta name="description" content="Full-stack engineer (Java, TypeScript, Vue.js) working on applied and agentic AI. MSc Computer Science student at TU Darmstadt, open to Werkstudent roles and internships. Two hackathon awards in December 2026, for a robot arm and a wind-farm safety assistant. Explore my work, a Code Mode demo and a playground of in-browser experiments.">
 <meta property="og:title" content="Siddharth Agarwal, engineer and personal lab">
-<meta property="og:description" content="Four years shipping a Jira-integrated SaaS product. Now building applied and agentic AI and studying Data Science at TU Darmstadt.">
+<meta property="og:description" content="Four years shipping a Jira-integrated SaaS product. Now building applied and agentic AI at TU Darmstadt, with two hackathon awards in December 2026.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siddharth-agarwal.is-a.dev/">
 <meta property="og:image" content="https://siddharth-agarwal.is-a.dev/assets/og-image.png">
@@ -20,6 +20,20 @@
 <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-serif-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>
+  // Each visit shows one hero picture, chosen by weight. ?hero=NAME forces one: line, gate, trace, merge, sort, fix or blueprint.
+  // To add a picture: add its <svg class="robot NAME"> to .hero-art, a CSS line to show it, and a weight here.
+  try {
+    const heroes = { line: 1, gate: 1, trace: 1, merge: 1, sort: 1, fix: 1, blueprint: 1 };
+    let pick = new URLSearchParams(location.search).get('hero');
+    if (!(pick in heroes)) {
+      let r = Math.random() * Object.values(heroes).reduce((a, b) => a + b, 0);
+      pick = Object.keys(heroes).find(k => (r -= heroes[k]) < 0) || 'line';
+    }
+    document.documentElement.dataset.hero = pick;
+    if (['sort', 'fix', 'blueprint'].includes(pick)) document.write('<link rel="stylesheet" href="hero-arm.css">');
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/app.js"></script>
 </head>
@@ -30,6 +44,7 @@
   <a class="wordmark" href="#" aria-label="Siddharth Agarwal, back to top">sa<span aria-hidden="true">✳</span></a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
     <a href="#playground">Playground</a>
     <a href="#about">About</a>
   </nav>
@@ -46,7 +61,7 @@
     <div>
       <p class="eyebrow">Siddharth Agarwal · Darmstadt, DE</p>
       <h1>Full-stack engineer.<br><em>Curious by default.</em></h1>
-      <p class="intro">I’m Siddharth. I spent four years shipping a Jira-integrated SaaS product in Java, TypeScript and Vue.js. Now I build applied and agentic AI while studying Data Science at TU&nbsp;Darmstadt.</p>
+      <p class="intro">I’m Siddharth. I spent four years shipping a Jira-integrated SaaS product in Java, TypeScript and Vue.js. Now I build applied and agentic AI while studying Data Science at TU&nbsp;Darmstadt. In December 2026 two of my hackathon teams won awards, with a robot arm that hands over tools and a safety assistant for wind-farm crews.</p>
       <span class="status">Open to Werkstudent roles and internships in Germany</span>
       <div class="actions">
         <a class="button primary" href="#work">Explore my work</a>
@@ -57,20 +72,170 @@
 
     <div class="hero-art">
       <div class="art-top" aria-hidden="true"><span>THE PERSONAL LAB</span></div>
-      <svg class="orbit" viewBox="0 0 440 400" aria-hidden="true">
+      <svg class="robot line" viewBox="0 0 440 400" aria-hidden="true">
         <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="1" cy="1" r="1"/></pattern></defs>
         <rect width="440" height="400" fill="url(#dots)"/>
-        <g class="rings">
-          <ellipse cx="220" cy="200" rx="170" ry="70" transform="rotate(-35 220 200)"/>
-          <ellipse cx="220" cy="200" rx="170" ry="70" transform="rotate(35 220 200)"/>
-          <ellipse cx="220" cy="200" rx="170" ry="70" transform="rotate(90 220 200)"/>
-          <circle cx="220" cy="200" r="111" stroke-dasharray="3 7"/>
+        <line class="rail" x1="62" y1="96" x2="358" y2="96"/>
+          <g class="station st-build">
+            <line class="stem" x1="110" y1="96" x2="110" y2="104"/>
+            <rect class="box" x="74" y="104" width="72" height="60" rx="6"/>
+            <path class="ico" d="M104 122 l-8 7 l8 7 M116 122 l8 7 l-8 7"/>
+            <text x="110" y="156">BUILD</text>
+            <circle class="lamp" cx="137" cy="113" r="3"/>
+            <g class="press"><line class="rod" x1="110" y1="164" x2="110" y2="176"/><rect class="head" x="92" y="174" width="36" height="7" rx="2"/></g>
+          </g>
+          <g class="station st-ai">
+            <line class="stem" x1="210" y1="96" x2="210" y2="104"/>
+            <rect class="box" x="174" y="104" width="72" height="60" rx="6"/>
+            <path class="ico-fill" d="M210 120 l2.7 6.3 l6.3 2.7 l-6.3 2.7 l-2.7 6.3 l-2.7 -6.3 l-6.3 -2.7 l6.3 -2.7 z"/>
+            <text x="210" y="156">AI</text>
+            <circle class="lamp" cx="237" cy="113" r="3"/>
+            <g class="press"><line class="rod" x1="210" y1="164" x2="210" y2="176"/><rect class="head" x="192" y="174" width="36" height="7" rx="2"/></g>
+          </g>
+          <g class="station st-test">
+            <line class="stem" x1="310" y1="96" x2="310" y2="104"/>
+            <rect class="box" x="274" y="104" width="72" height="60" rx="6"/>
+            <path class="ico" d="M302 129 l5 5 l10 -11"/>
+            <text x="310" y="156">TEST</text>
+            <circle class="lamp" cx="337" cy="113" r="3"/>
+            <g class="press"><line class="rod" x1="310" y1="164" x2="310" y2="176"/><rect class="head" x="292" y="174" width="36" height="7" rx="2"/></g>
+          </g>
+        <line class="floor" x1="18" y1="310" x2="436" y2="310"/>
+        <path class="leg" d="M60 258 V310 M330 258 V310"/>
+        <rect class="crate-back" x="374" y="262" width="58" height="48" rx="3"/>
+        <rect class="belt" x="18" y="240" width="354" height="18" rx="9"/>
+        <line class="belt-run" x1="30" y1="249" x2="360" y2="249"/>
+        <g class="roller"><circle cx="27" cy="249" r="6"/><path d="M21 249 h12 M27 243 v12"/></g>
+        <g class="roller r2"><circle cx="363" cy="249" r="6"/><path d="M357 249 h12 M363 243 v12"/></g>
+        <g class="items">
+          <g class="item it0">
+            <rect class="raw" x="0" y="210" width="44" height="30" rx="4"/>
+            <g class="built"><rect class="card" x="0" y="210" width="44" height="30" rx="4"/><path class="card-line" d="M8 220 h20 M8 229 h12"/></g>
+            <path class="smart" d="M34 226 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z"/>
+            <g class="ok"><circle cx="44" cy="210" r="7"/><path d="M40.5 210 l2.5 2.5 l4.5 -5"/></g>
+          </g>
+          <g class="item it1">
+            <rect class="raw" x="0" y="210" width="44" height="30" rx="4"/>
+            <g class="built"><rect class="card" x="0" y="210" width="44" height="30" rx="4"/><path class="card-line" d="M8 220 h20 M8 229 h12"/></g>
+            <path class="smart" d="M34 226 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z"/>
+            <g class="ok"><circle cx="44" cy="210" r="7"/><path d="M40.5 210 l2.5 2.5 l4.5 -5"/></g>
+          </g>
+          <g class="item it2">
+            <rect class="raw" x="0" y="210" width="44" height="30" rx="4"/>
+            <g class="built"><rect class="card" x="0" y="210" width="44" height="30" rx="4"/><path class="card-line" d="M8 220 h20 M8 229 h12"/></g>
+            <path class="smart" d="M34 226 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z"/>
+            <g class="ok"><circle cx="44" cy="210" r="7"/><path d="M40.5 210 l2.5 2.5 l4.5 -5"/></g>
+          </g>
         </g>
-        <circle class="core" cx="220" cy="200" r="62"/>
-        <text class="core-text" x="220" y="215" text-anchor="middle" font-size="47">sa.</text>
-        <g class="warm"><circle cx="94" cy="117" r="13"/><circle cx="347" cy="276" r="13"/><circle cx="220" cy="32" r="13"/></g>
-        <g class="cool"><circle cx="78" cy="282" r="7"/><circle cx="355" cy="118" r="7"/><circle cx="220" cy="369" r="7"/></g>
-        <g class="tag"><text x="30" y="96">BUILD</text><text x="352" y="306">EXPLORE</text><text x="238" y="28">ITERATE</text></g>
+        <rect class="crate" x="374" y="280" width="58" height="30" rx="3"/>
+        <text class="crate-text" x="403" y="299">SHIP</text>
+      </svg>
+      <svg class="robot gate" viewBox="0 0 440 400" aria-hidden="true">
+        <defs><pattern id="dots-g" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="1" cy="1" r="1"/></pattern></defs>
+        <rect width="440" height="400" fill="url(#dots-g)"/>
+        <path class="g-bubble" d="M72 56 H368 a12 12 0 0 1 12 12 V96 a12 12 0 0 1 -12 12 H230 l-10 9 l-10 -9 H72 a12 12 0 0 1 -12 -12 V68 a12 12 0 0 1 12 -12 z"/>
+        <path class="g-spark" d="M86 72 l3.0 7.0 l7.0 3.0 l-7.0 3.0 l-3.0 7.0 l-3.0 -7.0 l-7.0 -3.0 l7.0 -3.0 z"/>
+        <text class="g-tag" x="108" y="74">AI SUGGESTS</text>
+        <line class="g-wire" x1="220" y1="117" x2="220" y2="130"/>
+        <rect class="g-panel" x="60" y="130" width="320" height="116" rx="10"/>
+        <text class="g-tag g-code" x="80" y="152">CODE DECIDES · RULES</text>
+        <text class="g-rule" x="80" y="178">Wind ≤ 12 m/s</text>
+        <text class="g-rule" x="80" y="204">Gusts ≤ 15 m/s</text>
+        <text class="g-rule" x="80" y="230">Lightning: none</text>
+        <line class="g-wire" x1="220" y1="246" x2="220" y2="268"/>
+        <g class="g-scen">
+          <text class="pa g-ask" x="108" y="94">Start the blade check at 09:00</text>
+          <g class="pa g-r1"><text class="g-val" x="324" y="178">8 m/s</text><g class="g-yes"><circle cx="350" cy="174" r="9"/><path d="M345.5 174 l3 3 l5.5 -6"/></g></g>
+          <g class="pa g-r2"><text class="g-val" x="324" y="204">11 m/s</text><g class="g-yes"><circle cx="350" cy="200" r="9"/><path d="M345.5 200 l3 3 l5.5 -6"/></g></g>
+          <g class="pa g-r3"><text class="g-val" x="324" y="230">none</text><g class="g-yes"><circle cx="350" cy="226" r="9"/><path d="M345.5 226 l3 3 l5.5 -6"/></g></g>
+          <g class="pa g-v g-go"><rect x="160" y="268" width="120" height="32" rx="16"/><text x="220" y="289">GO</text></g>
+          <text class="pa g-cap" x="220" y="328">task starts</text>
+          <text class="pb g-ask" x="108" y="94">Start the blade check at 13:00</text>
+          <g class="pb g-r1"><text class="g-val" x="324" y="178">10 m/s</text><g class="g-yes"><circle cx="350" cy="174" r="9"/><path d="M345.5 174 l3 3 l5.5 -6"/></g></g>
+          <g class="pb g-r2"><rect class="g-hit" x="66" y="188" width="308" height="24" rx="5"/><text class="g-val" x="324" y="204">19 m/s</text><g class="g-no"><circle cx="350" cy="200" r="9"/><path d="M346 196 l8 8 M354 196 l-8 8"/></g></g>
+          <g class="pb g-r3"><text class="g-val" x="324" y="230">none</text><g class="g-yes"><circle cx="350" cy="226" r="9"/><path d="M345.5 226 l3 3 l5.5 -6"/></g></g>
+          <g class="pb g-v g-stop"><rect x="160" y="268" width="120" height="32" rx="16"/><text x="220" y="289">NO-GO</text></g>
+          <text class="pb g-cap" x="220" y="328">held · next safe window 15:00</text>
+        </g>
+      </svg>
+      <svg class="robot trace" viewBox="0 0 440 400" aria-hidden="true">
+        <defs><pattern id="dots-t" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="1" cy="1" r="1"/></pattern></defs>
+        <rect width="440" height="400" fill="url(#dots-t)"/>
+        <rect class="t-win" x="60" y="48" width="320" height="92" rx="8"/>
+        <line class="t-bar-line" x1="60" y1="64" x2="380" y2="64"/>
+        <path class="t-dot" d="M72 56 h0.01 M81 56 h0.01 M90 56 h0.01"/>
+        <path class="t-skel" d="M78 90 h86 M78 104 h60 M78 118 h72"/>
+        <g class="t-btn"><rect x="206" y="86" width="150" height="30" rx="6"/><text x="281" y="105">Export report</text></g>
+        <text class="t-lane" x="60" y="182">Vue · UI</text>
+        <text class="t-lane" x="60" y="208">Java · API</text>
+        <text class="t-lane" x="60" y="234">SQL query</text>
+        <text class="t-lane" x="60" y="260">Vue · render</text>
+        <rect class="pb t-ghost" x="202" y="223" width="150" height="14" rx="3"/>
+        <rect class="pa t-bar t-ui" style="animation-name: t-pa0" x="156" y="171" width="16" height="14" rx="3"/>
+        <rect class="pa t-bar t-api" style="animation-name: t-pa1" x="172" y="197" width="30" height="14" rx="3"/>
+        <rect class="pa t-bar t-sql" style="animation-name: t-pa2" x="202" y="223" width="150" height="14" rx="3"/>
+        <rect class="pa t-bar t-ui" style="animation-name: t-pa3" x="352" y="249" width="16" height="14" rx="3"/>
+        <rect class="pb t-bar t-ui" style="animation-name: t-pb0" x="156" y="171" width="16" height="14" rx="3"/>
+        <rect class="pb t-bar t-api" style="animation-name: t-pb1" x="172" y="197" width="30" height="14" rx="3"/>
+        <rect class="pb t-bar t-sql" style="animation-name: t-pb2" x="202" y="223" width="65" height="14" rx="3"/>
+        <rect class="pb t-bar t-ui" style="animation-name: t-pb3" x="267" y="249" width="16" height="14" rx="3"/>
+        <g class="pb t-badge"><rect x="358" y="221" width="48" height="18" rx="9"/><text x="382" y="234">−40%</text></g>
+        <line class="t-axis" x1="156" y1="276" x2="372" y2="276"/>
+        <text class="t-time" x="372" y="292">time →</text>
+        <text class="pa t-cap t-cap-a" x="220" y="328">one click, traced end to end</text>
+        <text class="pb t-cap t-cap-b" x="220" y="328">after the query rewrite: −40%</text>
+        <path class="pa t-cursor" d="M0 0 L0 16 L4.5 12 L7.5 19 L10.5 17.8 L7.6 11 L13 11 Z"/>
+      </svg>
+      <svg class="robot merge" viewBox="0 0 440 400" aria-hidden="true">
+        <defs><pattern id="dots-m" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="1" cy="1" r="1"/></pattern></defs>
+        <rect width="440" height="400" fill="url(#dots-m)"/>
+        <text class="m-label" x="40" y="186">main</text>
+        <text class="m-label m-la" x="150" y="150">feature/export</text>
+        <text class="m-label m-lb" x="200" y="258">feature/search</text>
+        <path class="m-a m-line m-main" style="animation-name: m-k1" pathLength="1" d="M40 200 H400"/>
+<circle style="animation-name: m-k2" class="m-a m-pop m-c m-cm" cx="60" cy="200" r="6"/>
+<circle style="animation-name: m-k3" class="m-a m-pop m-c m-cm" cx="100" cy="200" r="6"/>
+        <path class="m-a m-line m-fa" style="animation-name: m-k4" pathLength="1" d="M100 200 C120 200 120 130 145 130 H240"/>
+<circle style="animation-name: m-k5" class="m-a m-pop m-c m-ca" cx="160" cy="130" r="6"/>
+<circle style="animation-name: m-k6" class="m-a m-pop m-c m-ca" cx="200" cy="130" r="6"/>
+<g style="animation-name: m-k7" class="m-a m-red"><rect x="192" y="98" width="56" height="18" rx="9"/><text x="220" y="111">CI ✗</text></g>
+<circle style="animation-name: m-k8" class="m-a m-pop m-c m-ca" cx="240" cy="130" r="6"/>
+<g style="animation-name: m-k9" class="m-a m-ok"><rect x="192" y="98" width="56" height="18" rx="9"/><text x="220" y="111">CI ✓</text></g>
+        <path class="m-a m-line m-fa" style="animation-name: m-k10" pathLength="1" d="M240 130 C262 130 262 200 284 200"/>
+<circle style="animation-name: m-k11" class="m-a m-pop m-merge" cx="284" cy="200" r="7.5"/>
+        <path class="m-a m-line m-fb" style="animation-name: m-k12" pathLength="1" d="M150 200 C170 200 170 270 195 270 H310"/>
+<circle style="animation-name: m-k13" class="m-a m-pop m-c m-cb" cx="210" cy="270" r="6"/>
+<circle style="animation-name: m-k14" class="m-a m-pop m-c m-cb" cx="260" cy="270" r="6"/>
+<g style="animation-name: m-k15" class="m-a m-red"><rect x="252" y="284" width="56" height="18" rx="9"/><text x="280" y="297">CI ✗</text></g>
+<circle style="animation-name: m-k16" class="m-a m-pop m-c m-cb" cx="310" cy="270" r="6"/>
+<g style="animation-name: m-k17" class="m-a m-ok"><rect x="252" y="284" width="56" height="18" rx="9"/><text x="280" y="297">CI ✓</text></g>
+        <path class="m-a m-line m-fb" style="animation-name: m-k18" pathLength="1" d="M310 270 C332 270 332 200 354 200"/>
+<circle style="animation-name: m-k19" class="m-a m-pop m-merge" cx="354" cy="200" r="7.5"/>
+<g style="animation-name: m-k20" class="m-a m-tag"><line x1="354" y1="191" x2="354" y2="168"/><rect x="290" y="146" width="136" height="22" rx="11"/><text x="358" y="161">deployed v1.4</text></g>
+      </svg>
+      <svg class="robot sort rb" viewBox="0 0 440 400" aria-hidden="true">
+        <defs><pattern id="dots-sort" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="1" cy="1" r="1"/></pattern>
+          <clipPath id="clip-sort"><rect width="440" height="320"/></clipPath></defs>
+        <rect width="440" height="400" fill="url(#dots-sort)"/>
+        <path class="rb-floor" d="M18 320 H106 M178 320 H186 M258 320 H264 M336 320 H342 M414 320 H422"/><path class="rb-wall" d="M106 320 v7 M178 320 v7"/><path class="rb-wall" d="M186 320 v7 M258 320 v7"/><path class="rb-wall" d="M264 320 v7 M336 320 v7"/><path class="rb-wall" d="M342 320 v7 M414 320 v7"/><rect class="rb-plate" x="108" y="321" width="68" height="3" rx="1.5"/><rect class="rb-hl rb-c-muted" x="111" y="330" width="62" height="16" rx="8"/><rect class="rb-pill rb-c-muted" x="111" y="330" width="62" height="16" rx="8"/><text class="rb-pt rb-c-muted" x="142" y="341.5">BACKLOG</text><g class="ax" style="animation-name: sort-11"><rect class="rb-hl rb-c-bug" x="191" y="330" width="62" height="16" rx="8"/></g><rect class="rb-pill rb-c-bug" x="191" y="330" width="62" height="16" rx="8"/><text class="rb-pt rb-c-bug" x="222" y="341.5">FIX</text><g class="ax" style="animation-name: sort-12"><rect class="rb-hl rb-c-feat" x="269" y="330" width="62" height="16" rx="8"/></g><rect class="rb-pill rb-c-feat" x="269" y="330" width="62" height="16" rx="8"/><text class="rb-pt rb-c-feat" x="300" y="341.5">BUILD</text><g class="ax" style="animation-name: sort-13"><rect class="rb-hl rb-c-chore" x="347" y="330" width="62" height="16" rx="8"/></g><rect class="rb-pill rb-c-chore" x="347" y="330" width="62" height="16" rx="8"/><text class="rb-pt rb-c-chore" x="378" y="341.5">LATER</text>
+        <g clip-path="url(#clip-sort)"><g class="ax" style="animation-name: sort-1"><rect class="rb-ticket" x="110" y="322" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-bug" x="110" y="322" width="6" height="24" rx="2"/><text class="rb-tt" x="145" y="338">BUG</text></g><g class="ax" style="animation-name: sort-3"><rect class="rb-ticket" x="110" y="322" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-feat" x="110" y="322" width="6" height="24" rx="2"/><text class="rb-tt" x="145" y="338">FEATURE</text></g><g class="ax" style="animation-name: sort-5"><rect class="rb-ticket" x="110" y="322" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-chore" x="110" y="322" width="6" height="24" rx="2"/><text class="rb-tt" x="145" y="338">CHORE</text></g><g class="ax" style="animation-name: sort-7"><rect class="rb-ticket" x="110" y="322" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-feat" x="110" y="322" width="6" height="24" rx="2"/><text class="rb-tt" x="145" y="338">FEATURE</text></g><g class="ax" style="animation-name: sort-9"><rect class="rb-ticket" x="110" y="322" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-bug" x="110" y="322" width="6" height="24" rx="2"/><text class="rb-tt" x="145" y="338">BUG</text></g></g>
+        <path class="rb-base" d="M24 320 L38 274 H78 L92 320 Z"/><rect class="rb-turn" x="32" y="270" width="52" height="7" rx="3.5"/><g class="ax" style="animation-name: sort-arm; transform-origin: 58px 258px"><line class="rb-seg" x1="58" y1="258" x2="74.41" y2="90.8" stroke-width="20"/><g class="ax" style="animation-name: sort-fore; transform-origin: 74.41px 90.8px"><line class="rb-seg" x1="74.41" y1="90.8" x2="210" y2="190" stroke-width="13"/><g class="ax" style="animation-name: sort-grip; transform-origin: 210px 190px"><g class="ax" style="animation-name: sort-2"><rect class="rb-ticket" x="178" y="212" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-bug" x="178" y="212" width="6" height="24" rx="2"/><text class="rb-tt" x="213" y="228">BUG</text></g><g class="ax" style="animation-name: sort-4"><rect class="rb-ticket" x="178" y="212" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-feat" x="178" y="212" width="6" height="24" rx="2"/><text class="rb-tt" x="213" y="228">FEATURE</text></g><g class="ax" style="animation-name: sort-6"><rect class="rb-ticket" x="178" y="212" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-chore" x="178" y="212" width="6" height="24" rx="2"/><text class="rb-tt" x="213" y="228">CHORE</text></g><g class="ax" style="animation-name: sort-8"><rect class="rb-ticket" x="178" y="212" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-feat" x="178" y="212" width="6" height="24" rx="2"/><text class="rb-tt" x="213" y="228">FEATURE</text></g><g class="ax" style="animation-name: sort-10"><rect class="rb-ticket" x="178" y="212" width="64" height="24" rx="3"/><rect class="rb-stripe rb-c-bug" x="178" y="212" width="6" height="24" rx="2"/><text class="rb-tt" x="213" y="228">BUG</text></g><rect class="rb-metal" x="202" y="187" width="16" height="17" rx="4"/><rect class="rb-metal" x="162" y="202" width="96" height="6" rx="3"/><g class="ax" style="animation-name: sort-fl"><rect class="rb-finger" x="172" y="204" width="5" height="20" rx="2"/></g><g class="ax" style="animation-name: sort-fr"><rect class="rb-finger" x="243" y="204" width="5" height="20" rx="2"/></g></g><circle class="rb-joint" cx="210" cy="190" r="6"/><circle class="rb-joint" cx="74.41" cy="90.8" r="9"/></g><circle class="rb-core" cx="58" cy="258" r="17"/><line class="rb-tick" x1="58" y1="258" x2="59.07" y2="247.05"/></g>
+      </svg>
+      <svg class="robot fix rb" viewBox="0 0 440 400" aria-hidden="true">
+        <defs><pattern id="dots-fix" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="1" cy="1" r="1"/></pattern>
+          <clipPath id="clip-fix"><rect width="440" height="320"/></clipPath></defs>
+        <rect width="440" height="400" fill="url(#dots-fix)"/>
+        <path class="rb-floor" d="M18 320 H422"/><path class="rb-leg" d="M156 276 V320 M236 276 V320"/><rect class="rb-bench" x="144" y="270" width="104" height="7" rx="2"/><text class="rb-label" x="190" y="302">DEBUG</text><circle class="rb-lamp-off" cx="222" cy="298" r="3.5"/><g class="ax" style="animation-name: fix-8"><circle class="rb-lamp-a" cx="222" cy="298" r="3.5"/></g><g class="ax" style="animation-name: fix-9"><circle class="rb-lamp-g" cx="222" cy="298" r="3.5"/></g>
+        <g clip-path="url(#clip-fix)"><g class="ax" style="animation-name: fix-7"><rect class="rb-cart" x="286" y="290" width="104" height="20" rx="4"/><circle class="rb-wheel" cx="304" cy="314" r="5.5"/><circle class="rb-wheel" cx="372" cy="314" r="5.5"/><g class="ax" style="animation-name: fix-5"><rect class="rb-chip-r" x="314" y="294" width="48" height="12" rx="6"/><text class="rb-chip-t rb-on-red" x="338" y="303">CI ✗</text></g><g class="ax" style="animation-name: fix-6"><rect class="rb-chip-g" x="314" y="294" width="48" height="12" rx="6"/><text class="rb-chip-t rb-on-chip" x="338" y="303">CI ✓</text></g><rect class="rb-block" x="296" y="264" width="84" height="26" rx="4"/><text class="rb-bt" x="338" y="281">PLAN</text><rect class="rb-block" x="296" y="236" width="84" height="26" rx="4"/><text class="rb-bt" x="338" y="253">DESIGN</text><rect class="rb-block" x="296" y="208" width="84" height="26" rx="4"/><text class="rb-bt" x="338" y="225">CODE</text></g><g class="ax" style="animation-name: fix-1"><rect class="rb-block rb-red" x="296" y="180" width="84" height="26" rx="4"/><text class="rb-bt rb-on-red" x="338" y="197">TEST ✗</text></g><g class="ax" style="animation-name: fix-2"><rect class="rb-block rb-green" x="296" y="180" width="84" height="26" rx="4"/><text class="rb-bt rb-on-green" x="338" y="197">TEST ✓</text></g></g>
+        <g class="ax" style="animation-name: fix-10"><line class="rb-scan" x1="148" y1="246" x2="244" y2="246"/></g><path class="rb-base" d="M30 320 L44 274 H84 L98 320 Z"/><rect class="rb-turn" x="38" y="270" width="52" height="7" rx="3.5"/><g class="ax" style="animation-name: fix-arm; transform-origin: 64px 258px"><line class="rb-seg" x1="64" y1="258" x2="65.16" y2="93" stroke-width="20"/><g class="ax" style="animation-name: fix-fore; transform-origin: 65.16px 93px"><line class="rb-seg" x1="65.16" y1="93" x2="220" y2="150" stroke-width="13"/><g class="ax" style="animation-name: fix-grip; transform-origin: 220px 150px"><g class="ax" style="animation-name: fix-3"><rect class="rb-block rb-red" x="178" y="172" width="84" height="26" rx="4"/><text class="rb-bt rb-on-red" x="220" y="189">TEST ✗</text></g><g class="ax" style="animation-name: fix-4"><rect class="rb-block rb-green" x="178" y="172" width="84" height="26" rx="4"/><text class="rb-bt rb-on-green" x="220" y="189">TEST ✓</text></g><rect class="rb-metal" x="212" y="147" width="16" height="17" rx="4"/><rect class="rb-metal" x="162" y="162" width="116" height="6" rx="3"/><g class="ax" style="animation-name: fix-fl"><rect class="rb-finger" x="172" y="164" width="5" height="20" rx="2"/></g><g class="ax" style="animation-name: fix-fr"><rect class="rb-finger" x="263" y="164" width="5" height="20" rx="2"/></g></g><circle class="rb-joint" cx="220" cy="150" r="6"/><circle class="rb-joint" cx="65.16" cy="93" r="9"/></g><circle class="rb-core" cx="64" cy="258" r="17"/><line class="rb-tick" x1="64" y1="258" x2="64.08" y2="247"/></g>
+      </svg>
+      <svg class="robot blueprint rb" viewBox="0 0 440 400" aria-hidden="true">
+        <defs><pattern id="dots-blueprint" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="1" cy="1" r="1"/></pattern>
+          <clipPath id="clip-blueprint"><rect width="440" height="320"/></clipPath></defs>
+        <rect width="440" height="400" fill="url(#dots-blueprint)"/>
+        <path class="rb-floor" d="M18 320 H146 M238 320 H422"/><path class="rb-wall" d="M146 320 v7 M238 320 v7"/><rect class="rb-plate" x="148" y="321" width="88" height="3" rx="1.5"/><rect class="rb-hl rb-c-muted" x="161" y="330" width="62" height="16" rx="8"/><rect class="rb-pill rb-c-muted" x="161" y="330" width="62" height="16" rx="8"/><text class="rb-pt rb-c-muted" x="192" y="341.5">BACKLOG</text>
+        <g clip-path="url(#clip-blueprint)"><g class="ax" style="animation-name: blueprint-12"><rect class="rb-cart" x="286" y="290" width="104" height="20" rx="4"/><circle class="rb-wheel" cx="304" cy="314" r="5.5"/><circle class="rb-wheel" cx="372" cy="314" r="5.5"/><rect class="rb-ghost" x="296" y="264" width="84" height="26" rx="4"/><text class="rb-ghost-t" x="338" y="281">PLAN</text><rect class="rb-ghost" x="296" y="236" width="84" height="26" rx="4"/><text class="rb-ghost-t" x="338" y="253">DESIGN</text><rect class="rb-ghost" x="296" y="208" width="84" height="26" rx="4"/><text class="rb-ghost-t" x="338" y="225">CODE</text><rect class="rb-ghost" x="296" y="180" width="84" height="26" rx="4"/><text class="rb-ghost-t" x="338" y="197">TEST</text><rect class="rb-ghost" x="296" y="152" width="84" height="26" rx="4"/><text class="rb-ghost-t" x="338" y="169">SHIP</text><g class="ax" style="animation-name: blueprint-11"><rect class="rb-chip-g" x="314" y="294" width="48" height="12" rx="6"/><text class="rb-chip-t rb-on-chip" x="338" y="303">v1.4</text></g></g><g class="ax" style="animation-name: blueprint-1"><rect class="rb-block" x="150" y="322" width="84" height="26" rx="4"/><text class="rb-bt" x="192" y="339">PLAN</text></g><g class="ax" style="animation-name: blueprint-3"><rect class="rb-block" x="150" y="322" width="84" height="26" rx="4"/><text class="rb-bt" x="192" y="339">DESIGN</text></g><g class="ax" style="animation-name: blueprint-5"><rect class="rb-block" x="150" y="322" width="84" height="26" rx="4"/><text class="rb-bt" x="192" y="339">CODE</text></g><g class="ax" style="animation-name: blueprint-7"><rect class="rb-block" x="150" y="322" width="84" height="26" rx="4"/><text class="rb-bt" x="192" y="339">TEST</text></g><g class="ax" style="animation-name: blueprint-9"><rect class="rb-block rb-ship" x="150" y="322" width="84" height="26" rx="4"/><text class="rb-bt rb-on-accent" x="192" y="339">SHIP</text></g></g>
+        <path class="rb-base" d="M30 320 L44 274 H84 L98 320 Z"/><rect class="rb-turn" x="38" y="270" width="52" height="7" rx="3.5"/><g class="ax" style="animation-name: blueprint-arm; transform-origin: 64px 258px"><line class="rb-seg" x1="64" y1="258" x2="65.16" y2="93" stroke-width="20"/><g class="ax" style="animation-name: blueprint-fore; transform-origin: 65.16px 93px"><line class="rb-seg" x1="65.16" y1="93" x2="220" y2="150" stroke-width="13"/><g class="ax" style="animation-name: blueprint-grip; transform-origin: 220px 150px"><g class="ax" style="animation-name: blueprint-2"><rect class="rb-block" x="178" y="172" width="84" height="26" rx="4"/><text class="rb-bt" x="220" y="189">PLAN</text></g><g class="ax" style="animation-name: blueprint-4"><rect class="rb-block" x="178" y="172" width="84" height="26" rx="4"/><text class="rb-bt" x="220" y="189">DESIGN</text></g><g class="ax" style="animation-name: blueprint-6"><rect class="rb-block" x="178" y="172" width="84" height="26" rx="4"/><text class="rb-bt" x="220" y="189">CODE</text></g><g class="ax" style="animation-name: blueprint-8"><rect class="rb-block" x="178" y="172" width="84" height="26" rx="4"/><text class="rb-bt" x="220" y="189">TEST</text></g><g class="ax" style="animation-name: blueprint-10"><rect class="rb-block rb-ship" x="178" y="172" width="84" height="26" rx="4"/><text class="rb-bt rb-on-accent" x="220" y="189">SHIP</text></g><rect class="rb-metal" x="212" y="147" width="16" height="17" rx="4"/><rect class="rb-metal" x="162" y="162" width="116" height="6" rx="3"/><g class="ax" style="animation-name: blueprint-fl"><rect class="rb-finger" x="172" y="164" width="5" height="20" rx="2"/></g><g class="ax" style="animation-name: blueprint-fr"><rect class="rb-finger" x="263" y="164" width="5" height="20" rx="2"/></g></g><circle class="rb-joint" cx="220" cy="150" r="6"/><circle class="rb-joint" cx="65.16" cy="93" r="9"/></g><circle class="rb-core" cx="64" cy="258" r="17"/><line class="rb-tick" x1="64" y1="258" x2="64.08" y2="247"/></g>
       </svg>
       <div class="art-bottom" aria-hidden="true"><span>IDEAS ↔ EXPERIMENTS ↔ SOFTWARE</span><span class="cross">✳</span></div>
     </div>
@@ -142,55 +307,41 @@
 
   </section>
 
-  <section id="code-mode" class="section wrap feature">
+  <section id="projects" class="section wrap">
     <div class="section-heading">
-      <p class="eyebrow">Featured project</p>
-      <h2>Code Mode for<br><em>AnythingMCP.</em></h2>
-      <p>Black Forest Hackathon, Oct 2026 · Team of five · Challenge set by KOCH Freiburg GmbH</p>
+      <p class="eyebrow">Recent projects</p>
+      <h2>Robots, safety rules<br>and <em>local AI.</em></h2>
+      <p>Three hackathon projects from autumn 2026, two of them with awards, and a browser extension that runs its AI model on the device.</p>
     </div>
-    <div class="feature-grid">
-      <div>
-        <div class="case">
-          <div>
-            <h3>The problem</h3>
-            <p>AI agents that call business tools directly tend to pull whole tables into their context. That is slow, expensive, and often leaks data the agent never needed.</p>
-          </div>
-          <div>
-            <h3>What we built</h3>
-            <p>A sandbox for AnythingMCP, an open-source MCP gateway. The agent writes a short JavaScript script, the script runs next to the connectors in an isolated V8 sandbox, and only the final answer goes back to the model.</p>
-          </div>
-          <div>
-            <h3>The hardest part</h3>
-            <p>Understanding the problem. KOCH wanted permissions and different levels of access built in, so we had to find a design that worked well, looked good and fit their setup, while still covering everything they expected.</p>
-          </div>
-          <div>
-            <h3>The tradeoff</h3>
-            <p>Keeping data out of the model means running code the model wrote. So the sandbox gets the user’s own permissions and nothing more: it refuses writes, has no network access or secrets, cannot reach other tenants, and stops runaway scripts.</p>
-          </div>
-          <div>
-            <h3>My part</h3>
-            <p>I broke down the challenge and decided with the team what to build, steered the build (much of the code was written with AI coding agents), and debugged and fixed the issues that came up on the way to a working demo.</p>
-          </div>
-        </div>
-        <div class="facts">
-          <div><strong>1.69 MB → 41 B</strong><span>Hackathon benchmark: raw tool output vs. the Code Mode answer for one query.</span></div>
-          <div><strong>5th of 14</strong><span>final ranking</span></div>
-          <div><strong>3 days</strong><span>16–18 Oct 2026</span></div>
-        </div>
-        <p class="feature-links">
-          <button class="button primary" type="button" data-open="codemode">Run it on toy data</button>
-        </p>
-      </div>
-
-      <figure class="panel" id="feature-panel" aria-label="Code Mode example: an agent writes a short script instead of pulling whole tables">
-        <p class="ask">Agent is asked: <b>“What happened to order 12345?”</b></p>
-        <pre><span class="line"><span class="k">const</span> o = <span class="k">await</span> tools.orders.get({ id: 12345 })</span>
-<span class="line"><span class="k">const</span> u = <span class="k">await</span> tools.users.get({ id: o.customer_id })</span>
-<span class="line"><span class="k">const</span> s = <span class="k">await</span> tools.shipments.find({ order: o.id })</span>
-<span class="line"><span class="k">return</span> { status: s.status, eta: s.eta, customer: u.name }</span></pre>
-        <div class="result">{ "status": "delayed", "eta": "2026-10-19", … }</div>
-        <p class="note">This example shows the script and its result. The browser demo measures a separate comparison using generated data.</p>
-      </figure>
+    <div class="recent-list">
+      <article>
+        <span class="label">Dec 2026 · KA:IGNITE Hardware Hackathon, KIT nova · 3rd place, Robotics</span>
+        <h3>A robot arm that hands you the tool.</h3>
+        <p>Ask for a tool by voice. The arm finds it on a cluttered table, picks it up and lets go only when a hand is under it. I led arm control, voice and the safety layer: the arm moves only while a fresh “safe” signal is present, and AI only perceives while plain code makes every motion decision.</p>
+        <p class="recent-meta">Team of 4 · 48 hours · about 90 tests on a simulated arm · <a class="link" href="https://github.com/sidag99/ka-ignite-piezo-pizza" rel="noopener">Source on GitHub ↗</a></p>
+        <div class="tags"><span>Python</span><span>MQTT</span><span>Inverse kinematics</span><span>YOLO-World</span><span>MediaPipe</span></div>
+      </article>
+      <article>
+        <span class="label">Dec 2026 · HackSTEM, challenge by Siemens Energy · Most Innovative Use of AI</span>
+        <h3>SafeWindow: can this task go ahead?</h3>
+        <p>An assistant for wind-farm crews that answers GO, DELAY or NO-GO for a field task, with the reason and the next safe window. I built its core: a rule engine that checks 7 weather limits at every forecast step and also runs on the phone, offline, at the turbine. AI explains the verdict and understands spoken questions. It never makes the safety call.</p>
+        <p class="recent-meta">Team of 3, online · Site supervisor keeps the final say · <button class="link" type="button" data-lab="safewindow">Try the demo</button></p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Whisper</span><span>ONNX Runtime Web</span></div>
+      </article>
+      <article id="code-mode">
+        <span class="label">Oct 2026 · Black Forest Hackathon, challenge by KOCH Freiburg GmbH · 5th of 14</span>
+        <h3>Code Mode for AnythingMCP.</h3>
+        <p>A sandbox for AnythingMCP, an open-source MCP gateway. Instead of pulling whole tables into its context, the agent writes a short script that runs next to the data in an isolated V8 sandbox, and only the answer goes back: 41 bytes instead of 1.69 MB on one benchmark query. The sandbox gets the user’s own permissions and nothing more. I broke down the challenge with the team, steered the build and debugged it to a working demo.</p>
+        <p class="recent-meta">Team of 5 · 3 days · <button class="link" type="button" data-lab="codemode">Try it on toy data</button> · <a class="link" href="https://github.com/sidag99/anythingmcp" rel="noopener">Source on GitHub ↗</a></p>
+        <div class="tags"><span>JavaScript</span><span>MCP</span><span>V8 sandbox</span><span>AI agents</span></div>
+      </article>
+      <article>
+        <span class="label">2026 · Browser extension</span>
+        <h3>Intent: YouTube, with purpose.</h3>
+        <p>A Chrome and Edge extension that ranks YouTube recommendations by what you came to do, with filters for Shorts and clickbait and a daily time budget. A small embedding model runs inside the extension, so there is no account, server or API key.</p>
+        <p class="recent-meta"><a class="link" href="https://github.com/sidag99/intent-youtube" rel="noopener">Source on GitHub ↗</a></p>
+        <div class="tags"><span>JavaScript</span><span>MiniLM</span><span>ONNX Runtime (WASM)</span></div>
+      </article>
     </div>
   </section>
 
@@ -199,10 +350,24 @@
       <div class="section-heading">
         <p class="eyebrow">Playground</p>
         <h2>Small experiments,<br><em>run in your browser.</em></h2>
-        <p>Four things to try, from the request timing behind my backend work to two game bots that explain their moves. No accounts, no setup.</p>
+        <p>Six things to try, starting with two of my hackathon projects. No accounts, no setup.</p>
       </div>
 
       <div class="lab-grid">
+        <article class="lab-card wide">
+          <span class="card-meta"><span>Safety rules</span><span class="mark" aria-hidden="true"></span></span>
+          <span class="mini mini-sw" aria-hidden="true"><span class="mini-sw-strip"><i class="ok"></i><i class="ok"></i><i class="bad"></i><i class="bad"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="bad"></i><i class="ok"></i><i class="ok"></i></span><span class="mini-sw-verdicts"><b class="go">✓ GO</b><b class="delay">⏱ DELAY</b><b class="nogo">✕ NO-GO</b></span></span>
+          <h3>Can this task go ahead?</h3>
+          <p>A small version of SafeWindow, my team’s award-winning HackSTEM project. Check a wind-farm task against sample forecast days. Plain code makes the call, no AI.</p>
+          <button class="card-cta" type="button" data-lab="safewindow">Check a task</button>
+        </article>
+        <article class="lab-card wide">
+          <span class="card-meta"><span>Agent sandbox</span><span class="mark" aria-hidden="true"></span></span>
+          <span class="mini mini-cm" aria-hidden="true"><span class="mini-cm-row"><b>Raw tool output</b><i class="raw"></i><em>1.69 MB</em></span><span class="mini-cm-row"><b>Code Mode</b><i class="cm"></i><em>41 B</em></span></span>
+          <h3>Keep the data out.</h3>
+          <p>A small version of Code Mode for AnythingMCP, my team’s Black Forest Hackathon project. Ask an agent about toy orders and compare what reaches the model: whole tables, or the one answer a short script returns.</p>
+          <button class="card-cta" type="button" data-lab="codemode">Run it on toy data</button>
+        </article>
         <article class="lab-card">
           <span class="card-meta"><span>Systems</span><span class="mark" aria-hidden="true"></span></span>
           <span class="mini mini-wait" aria-hidden="true"><i style="width:30%"></i><i style="width:30%;margin-left:30%"></i><i style="width:30%;margin-left:60%"></i><i style="width:46%;opacity:.55"></i></span>
@@ -241,8 +406,8 @@
       </div>
 
       <div class="lab-progress">
-        <span class="progress-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <span id="lab-progress" role="status">0 / 4 experiments explored · Pick one to get started.</span>
+        <span class="progress-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span id="lab-progress" role="status">0 / 6 experiments explored · Pick one to get started.</span>
       </div>
       <p class="lab-footnote">Built with help from AI coding tools. The experiments run in your browser. The assistant uses prepared résumé answers. <a class="link" href="https://github.com/sidag99/sidag99.github.io" rel="noopener">Source on GitHub</a></p>
     </div>
@@ -256,8 +421,12 @@
       <div class="story">
         <p class="large">I like the part of engineering where a product gets noticeably better for the people using it.</p>
         <p>A page that loads faster, a migration nobody has to think about afterwards, an AI feature that saves someone real work instead of just demoing well. That’s what four years on AIO Tests taught me to care about.</p>
-        <p>Today I’m doing an MSc in Computer Science with a Data Science focus at TU&nbsp;Darmstadt, and exploring applied and agentic AI alongside it. I also love hackathons: an unfamiliar problem, a new team and a deadline measured in days. So far they’ve had me build everything from a gesture-controlled ATM PIN pad to a sandbox for AI agents.</p>
+        <p>Today I’m doing an MSc in Computer Science with a Data Science focus at TU&nbsp;Darmstadt, and exploring applied and agentic AI alongside it. I also love hackathons: an unfamiliar problem, a new team and a deadline measured in days. So far they’ve had me build everything from a gesture-controlled ATM PIN pad to a sandbox for AI agents and a robot arm that hands over tools.</p>
         <a class="link" href="assets/Resume_Siddharth_Agarwal.pdf" download>The full story, in one PDF ↓</a>
+        <div class="award">
+          <span aria-hidden="true">✳</span>
+          <p><strong>Most Innovative Use of AI · HackSTEM 2026</strong><br>For SafeWindow, a safety assistant for wind-farm crews, on a challenge set by Siemens Energy.</p>
+        </div>
         <div class="award">
           <span aria-hidden="true">✳</span>
           <p><strong>Winning ATM authentication prototype · Smart India Hackathon 2020</strong><br>First place for NCR Corporation’s problem statement NH447, with an ATM PIN entry system controlled by hand gestures.</p>
@@ -266,6 +435,7 @@
       <div>
         <div class="timeline">
           <h3>Along the way</h3>
+          <div class="timeline-row"><span>2026</span><div><strong>Three hackathons</strong><p>HackSTEM, Most Innovative Use of AI · KA:IGNITE, 3rd in Robotics · Black Forest, 5th of 14</p></div></div>
           <div class="timeline-row"><span>2025 — now</span><div><strong>MSc, Computer Science</strong><p>TU Darmstadt · Data Science focus</p></div></div>
           <div class="timeline-row"><span>2021 — 2025</span><div><strong>SDE I → SDE II</strong><p>Navarambh Software · AIO Tests for Jira</p></div></div>
           <div class="timeline-row"><span>2021</span><div><strong>SDET Intern</strong><p>Frugal Testing · JMeter load tests and Java/Selenium automation</p></div></div>
@@ -273,7 +443,7 @@
         </div>
         <div class="toolbox">
           <h3>Things I work with</h3>
-          <div class="tags"><span>Java</span><span>Vue.js</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>Querydsl</span><span>C++</span><span>React</span><span>Azure OpenAI</span><span>MCP</span><span>Atlassian APIs</span><span>Selenium</span><span>JMeter</span></div>
+          <div class="tags"><span>Java</span><span>Vue.js</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>Querydsl</span><span>C++</span><span>React</span><span>Python</span><span>FastAPI</span><span>Azure OpenAI</span><span>Ollama</span><span>MCP</span><span>Atlassian APIs</span><span>Selenium</span><span>JMeter</span></div>
           <p class="muted">English (C1) · German (learning, B1)</p>
         </div>
       </div>

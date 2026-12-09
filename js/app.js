@@ -1,8 +1,9 @@
 import {
   outcome, botMove, humanMoves, findPath, resumeAnswer, requestModel, PROCESSING_MS,
   C4, c4Empty, c4Full, c4WinLine, c4Think, c4Label, c4Explain,
-  CODE_QUESTIONS, makeShopData, makeShopTools, runCodeQuestion, rawPayload
+  CODE_QUESTIONS, makeShopData, makeShopTools, runCodeQuestion, rawPayload, swCheck, swTime, SW_STEPS
 } from './engine.mjs';
+import { SW_DAYS, SW_TASKS } from './safewindow-data.mjs';
 import { getLang, setLang, tr, locale, onLangChange, applyPage } from './i18n.mjs';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -43,25 +44,14 @@ systemDark.addEventListener('change', renderThemeButton);
 onLangChange(renderThemeButton);
 renderThemeButton();
 
-/* ---------- featured panel: play its animation once it scrolls into view ---------- */
-const featurePanel = $('#feature-panel');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) { featurePanel.classList.add('play'); io.disconnect(); }
-  }, { threshold: 0.35 });
-  io.observe(featurePanel);
-} else {
-  featurePanel.classList.add('play');
-}
-
 /* ---------- mini Connect Four on its card ---------- */
 const MINI = ['', '', '', '', '', '', '', '', '', '', 'g', '', '', '', '', '', 'y', 'g', '', '', '', '', 'g', 'y', 'y', 'y', 'g', ''];
 $('#mini-c4').innerHTML = MINI.map(c => `<i class="${c}"></i>`).join('');
 
 /* ---------- lab dialog ---------- */
 const dialog = $('#lab-dialog'), content = $('#lab-content');
-const LABS = { codemode: codeModeLab, games: gamesLab, path: pathLab, requests: requestLab, ask: askLab };
-const PLAYGROUND = ['requests', 'games', 'path', 'ask']; // Code Mode lives with its case study, not the playground
+const LABS = { codemode: codeModeLab, games: gamesLab, path: pathLab, requests: requestLab, ask: askLab, safewindow: safeWindowLab };
+const PLAYGROUND = ['safewindow', 'codemode', 'requests', 'games', 'path', 'ask'];
 const explored = new Set();
 let cleanup = () => {}, lastTrigger = null, currentLab = null;
 
@@ -765,6 +755,163 @@ function requestLab() {
   cleanup = () => cancelAnimationFrame(frame);
 }
 
+/* ---------- SafeWindow: can this task go ahead? ---------- */
+// Result card follows the original app's phone layout and status colours; the controls use the site's own colours.
+const SW_VARS = {
+  ws_100m: ['Wind', 'Wind', 'm/s'], wg_100m: ['Gusts', 'Böen', 'm/s'],
+  lpi: ['Lightning', 'Blitz', ''], tp_mmh: ['Rain', 'Regen', 'mm/h'], ia_bld1: ['Blade ice', 'Eis am Blatt', ''],
+  t_2m: ['Temp', 'Temp.', '°C'], r_100m: ['Humidity', 'Feuchte', '%'],
+};
+const SW_TASK_DE = { 'Blade replacement': 'Rotorblatt tauschen', 'Blade delamination repair': 'Delamination am Blatt reparieren', 'Tower/nacelle inspection': 'Turm und Gondel prüfen' };
+const SW_ICON = {
+  GO: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  DELAY: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L45 42H3z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 17v12" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="35.5" r="2.8" fill="#fff"/></svg>',
+  'NO-GO': '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h16l12 12v16L32 44H16L4 32V16z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 13v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34.5" r="3.2" fill="currentColor"/></svg>',
+};
+const SW_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SW_PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 21c0-4 3-7 7-7 1.5 0 2.8.4 3.9 1.1M14 19l2.5 2.5L21 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function safeWindowLab() {
+  const taskName = t => tr(t.name, SW_TASK_DE[t.name]);
+  const dur = mins => {
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return [h ? tr(`${h} h`, `${h} Std.`) : '', m ? `${m} min` : ''].filter(Boolean).join(' ') || '0 min';
+  };
+  const dateOf = (d, opts) => new Date(d.date + 'T12:00:00Z').toLocaleDateString(locale(), { ...opts, timeZone: 'UTC' });
+  const dayLabel = d => `${d.site} · ${dateOf(d, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  const unit = k => SW_VARS[k][2] ? `\u00a0${SW_VARS[k][2]}` : '';
+  const val = (v, k) => v === null || v === undefined || !Number.isFinite(v) ? tr('no value', 'kein Wert') : `${num(v, Number.isInteger(v) ? 0 : 1)}${unit(k)}`;
+  const limitText = (op, lim, k) => {
+    const l = val(lim, k);
+    if (op === 'lt') return tr(`limit below ${l}`, `Grenzwert unter ${l}`);
+    if (op === 'gt') return tr(`limit above ${l}`, `Grenzwert über ${l}`);
+    if (op === 'ge') return tr(`limit at least ${l}`, `Grenzwert mindestens ${l}`);
+    return lim === 0 ? tr(`limit ${l}`, `Grenzwert ${l}`) : tr(`limit at most ${l}`, `Grenzwert höchstens ${l}`);
+  };
+  let day = SW_DAYS.findIndex(d => d.id === 's6a2'), task = SW_TASKS.findIndex(t => t.name === 'Tower/nacelle inspection');
+
+  content.innerHTML = `
+    <h2 id="dialog-title">${tr('Can this task <em>go ahead?</em>', 'Kann die Arbeit <em>beginnen?</em>')}</h2>
+    <p class="subtext">${tr('A small version of SafeWindow, my team’s HackSTEM project for wind-farm crews. Pick a sample forecast day, a task and a start time. Plain code checks every weather limit at every 10-minute step. No AI is involved in the verdict.',
+      'Eine kleine Version von SafeWindow, dem HackSTEM-Projekt meines Teams für Windpark-Teams. Wählen Sie einen Beispiel-Prognosetag, eine Aufgabe und eine Startzeit. Einfacher Code prüft jeden Wettergrenzwert in jedem 10-Minuten-Schritt. Am Urteil ist keine KI beteiligt.')}</p>
+    <div class="lab-body sw-lab">
+      <div class="stack">
+        <div>
+          <span class="control-label" id="sw-task-label">${tr('Task for a Site Technician', 'Aufgabe für Techniker vor Ort')}</span>
+          <div class="sw-tiles" id="sw-task" role="group" aria-labelledby="sw-task-label">
+            ${SW_TASKS.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === task}"><strong>${esc(taskName(t))}</strong><span>${dur(t.duration)} · ${tr(`${t.rules.length} limits`, `${t.rules.length} Grenzwerte`)}</span></button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <span class="control-label" id="sw-day-label">${tr('Sample forecast day (UTC)', 'Beispiel-Prognosetag (UTC)')}</span>
+          <div class="chips" id="sw-day" role="group" aria-labelledby="sw-day-label">
+            ${SW_DAYS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === day}">${esc(dayLabel(d))}</button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <label class="range-label" for="sw-start">${tr('Planned start', 'Geplanter Beginn')} <output id="sw-start-out" for="sw-start">08:00 UTC</output></label>
+          <input type="range" id="sw-start" min="0" max="${SW_STEPS - 1}" step="1" value="0">
+        </div>
+      </div>
+      <figure class="sw-card" id="sw-card" aria-label="${tr('Verdict for the chosen task', 'Urteil für die gewählte Aufgabe')}">
+        <div class="sw-band">
+          <span class="sw-icon" id="sw-icon"></span>
+          <strong class="sw-word" id="sw-word" aria-live="polite"></strong>
+          <span class="sw-task" id="sw-task-name"></span>
+        </div>
+        <div id="sw-head">
+          <p class="sw-big" id="sw-big"></p>
+          <p class="sw-sub" id="sw-sub"></p>
+        </div>
+        <div class="sw-day">
+          <p class="sw-day-label" id="sw-day-name"></p>
+          <div class="sw-strip" id="sw-strip" aria-hidden="true"></div>
+          <div class="sw-hours" aria-hidden="true">${Array.from({ length: 10 }, (_, h) => `<span style="left:${h / 9 * 100}%">${String(h + 8).padStart(2, '0')}</span>`).join('')}</div>
+          <div class="sw-brackets" id="sw-brackets" aria-hidden="true"></div>
+        </div>
+        <div class="sw-detail" id="sw-detail">
+        <p class="sw-hours-note" id="sw-hours-note" hidden>${tr('The task would run past 17:00 UTC, the end of working hours.', 'Die Aufgabe würde über 17:00 UTC hinausgehen, das Ende der Arbeitszeit.')}</p>
+        <ul class="sw-gauges" id="sw-gauges"></ul>
+        <ul class="sw-holds" id="sw-holds"></ul>
+        </div>
+        <p class="sw-auth">${SW_PERSON}<span>${tr('Weather check only. The site supervisor gives the final go-ahead.', 'Nur Wetterprüfung. Die Standortleitung gibt die endgültige Freigabe.')}</span></p>
+        <p class="sw-badge" id="sw-badge"></p>
+      </figure>
+    </div>
+    <p class="insight">${tr('The verdict is GO when every limit holds for the whole task, DELAY when a later full-length window fits before 17:00 UTC, and NO-GO otherwise. Windows are never split, and a missing value never passes. In the full app, AI only words the result and answers spoken questions. The sample days are forecasts from the organisers’ weather API for the challenge scenarios; the limits come from the challenge set by Siemens Energy.',
+      'Das Urteil lautet GO, wenn jeder Grenzwert für die ganze Aufgabe hält, DELAY, wenn später vor 17:00 UTC ein vollständiges Zeitfenster passt, und sonst NO-GO. Zeitfenster werden nie geteilt, und ein fehlender Wert gilt nie als bestanden. In der vollständigen App formuliert KI nur das Ergebnis und beantwortet gesprochene Fragen. Die Beispieltage sind Prognosen aus der Wetter-API der Veranstalter für die Aufgabenszenarien, die Grenzwerte aus der Aufgabe von Siemens Energy.')}</p>`;
+
+  const start = $('#sw-start');
+  const end = i => i >= SW_STEPS ? '17:00' : swTime(i);
+  const pct = i => `${Math.min(i, SW_STEPS) / SW_STEPS * 100}%`;
+  function render(s) {
+    const d = SW_DAYS[day], t = SW_TASKS[task], r = swCheck(d, t, s);
+    $('#sw-start-out').textContent = `${swTime(s)} UTC`;
+    $('#sw-card').className = `sw-card is-${r.verdict.toLowerCase()}`;
+    $('#sw-icon').innerHTML = SW_ICON[r.verdict];
+    $('#sw-word').textContent = r.verdict;
+    $('#sw-task-name').innerHTML = `<strong>${esc(taskName(t))}</strong><span>${dur(t.duration)}</span>`;
+    const dayShort = dateOf(d, { weekday: 'short', day: 'numeric', month: 'short' });
+    if (r.verdict === 'GO') {
+      $('#sw-big').textContent = tr(`Start at ${swTime(s)} UTC`, `Beginn um ${swTime(s)} UTC`);
+      $('#sw-sub').textContent = tr(`Every limit holds ${swTime(r.window.start)}–${end(r.window.end)} UTC.`, `Alle Grenzwerte halten ${swTime(r.window.start)}–${end(r.window.end)} UTC.`);
+    } else if (r.verdict === 'DELAY') {
+      $('#sw-big').textContent = tr(`Start at ${swTime(r.window.start)} UTC`, `Beginn um ${swTime(r.window.start)} UTC`);
+      const later = dur((r.window.start - s) * 10);
+      $('#sw-sub').textContent = tr(`Window ${dayShort} ${swTime(r.window.start)}–${end(r.window.end)} UTC · ${later} later`, `Zeitfenster ${dayShort} ${swTime(r.window.start)}–${end(r.window.end)} UTC · ${later} später`);
+    } else {
+      $('#sw-big').textContent = tr(`No ${dur(t.duration)} window where every limit holds`, `Kein Zeitfenster von ${dur(t.duration)}, in dem jeder Grenzwert hält`);
+      $('#sw-sub').textContent = tr(`Checked up to the end of ${dayShort} (UTC)`, `Geprüft bis zum Ende von ${dayShort} (UTC)`);
+    }
+    $('#sw-day-name').textContent = `${dateOf(d, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '').toUpperCase()} · UTC`;
+    $('#sw-strip').innerHTML = r.ok.map(ok => `<i class="${ok ? 'ok' : 'bad'}"></i>`).join('');
+    const brk = (a, b, cls, text, row) => `<span class="sw-brk ${cls}" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)});top:${row * 22}px">${b - a >= 7 ? text : ''}</span>`;
+    const win = r.verdict === 'DELAY';
+    $('#sw-brackets').innerHTML = brk(s, s + r.n, 'plan', tr('planned', 'geplant'), 0) + (win ? brk(r.window.start, r.window.end, 'win', tr('new window', 'neues Fenster'), 1) : '');
+    $('#sw-brackets').style.height = `${win ? 44 : 22}px`;
+    const weather = r.failed.filter(f => f.variable !== '__outside_hours__');
+    $('#sw-hours-note').hidden = !r.failed.some(f => f.variable === '__outside_hours__');
+    $('#sw-gauges').innerHTML = weather.map(f => {
+      const v = Number.isFinite(f.value) ? f.value : 0;
+      const max = Math.max(Math.abs(v), Math.abs(f.limit)) * 1.3 || 1;
+      return `<li><span class="sw-g-name">${tr(...SW_VARS[f.variable].slice(0, 2))}</span>
+        <span class="sw-g-track"><span class="sw-g-bar" style="width:${Math.min(100, Math.abs(v) / max * 100)}%"></span><span class="sw-g-tick" style="left:${Math.abs(f.limit) / max * 100}%"></span></span>
+        <span class="sw-g-vals"><b>${val(f.value, f.variable)}</b><span>${limitText(f.op, f.limit, f.variable)}</span></span></li>`;
+    }).join('');
+    const failedVars = new Set(weather.map(f => f.variable));
+    const holds = [...new Set(t.rules.map(x => x[0]))].filter(k => !failedVars.has(k));
+    $('#sw-holds').innerHTML = holds.map(k => `<li>${SW_CHECK}${tr(...SW_VARS[k].slice(0, 2))}</li>`).join('');
+    $('#sw-badge').innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 12.5h7.2a2.8 2.8 0 0 0 .3-5.6 4 4 0 0 0-7.7-.6A3.1 3.1 0 0 0 4.5 12.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>${tr('Sample forecast', 'Beispielprognose')} · ${dateOf(d, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  }
+  const pick = (sel, set) => $(sel).addEventListener('click', e => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    set(+b.dataset.i);
+    $$('button', $(sel)).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    refit();
+  });
+  // The card keeps one size while the slider moves: each part gets the tallest height any start time needs
+  // for this day and task, so nothing below it shifts and the dialog does not jump.
+  const parts = ['.sw-band', '#sw-head', '#sw-brackets', '#sw-detail'];
+  function fit() {
+    parts.forEach(p => { $(p).style.minHeight = ''; });
+    const max = parts.map(() => 0);
+    for (let i = 0; i < SW_STEPS; i++) {
+      render(i);
+      parts.forEach((p, k) => { max[k] = Math.max(max[k], $(p).offsetHeight); });
+    }
+    parts.forEach((p, k) => { $(p).style.minHeight = `${max[k]}px`; });
+  }
+  function update() { render(+start.value); }
+  function refit() { fit(); update(); }
+  pick('#sw-day', i => { day = i; });
+  pick('#sw-task', i => { task = i; });
+  start.addEventListener('input', update);
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if ($('#sw-card')) refit(); }, 150); });
+  refit();
+}
+
 /* ---------- Guided résumé assistant ---------- */
 function askLab() {
   const topics = tr(['Work experience', 'AI & agents', 'Skills & tools', 'Education', 'Projects', 'Contact'],
@@ -809,10 +956,12 @@ const COMMANDS = [
   { title: ['Run Code Mode on toy data', 'Code Mode mit Spieldaten ausprobieren'], type: ['Experiment', 'Experiment'], keywords: 'agentic ai mcp sandbox tokens code mode ki agent', lab: 'codemode' },
   { title: ['Play Connect Four', 'Vier gewinnt spielen'], type: ['Experiment', 'Experiment'], keywords: 'game minimax alpha beta bot connect four estimated spiel geschätzt', lab: 'games', tab: 'c4' },
   { title: ['Play tic-tac-toe', 'Tic-Tac-Toe spielen'], type: ['Experiment', 'Experiment'], keywords: 'game minimax tic tac toe bot solved spiel gelöst', lab: 'games', tab: 'ttt' },
+  { title: ['Check a wind-farm task', 'Windpark-Aufgabe prüfen'], type: ['Experiment', 'Experiment'], keywords: 'safewindow safety siemens hackstem weather go delay no-go rules sicherheit wetter regeln', lab: 'safewindow' },
   { title: ['Draw a maze', 'Labyrinth zeichnen'], type: ['Experiment', 'Experiment'], keywords: 'pathfinding bfs astar a* algorithms maze wegsuche algorithmen breitensuche', lab: 'path' },
   { title: ['Tune request performance', 'Request-Performance optimieren'], type: ['Experiment', 'Experiment'], keywords: 'backend network api java latency performance netzwerk latenz', lab: 'requests' },
   { title: ['Ask about Siddharth', 'Fragen zu Siddharth'], type: ['Guided assistant', 'Assistent'], keywords: 'chat resume questions background lebenslauf fragen', lab: 'ask' },
   { title: ['Code Mode case study', 'Projekt: Code Mode'], type: ['Recent project', 'Aktuelles Projekt'], keywords: 'hackathon agentic ai mcp anythingmcp black forest ki', target: '#code-mode' },
+  { title: ['Recent projects', 'Aktuelle Projekte'], type: ['Projects', 'Projekte'], keywords: 'robot arm ka:ignite safewindow siemens hackstem intent youtube extension roboter', target: '#projects' },
   { title: ['Work experience', 'Berufserfahrung'], type: ['Section', 'Abschnitt'], keywords: 'frontend vue typescript java career aio tests jira erfahrung arbeit', target: '#work' },
   { title: ['About, education and skills', 'Über mich, Studium und Fähigkeiten'], type: ['Section', 'Abschnitt'], keywords: 'education msc darmstadt background skills stack tools studium fähigkeiten', target: '#about' },
   { title: ['Earlier hardware projects', 'Frühere Hardware-Projekte'], type: ['Projects', 'Projekte'], keywords: 'printer robot ar hardware drucker roboter', target: '#earlier' },
