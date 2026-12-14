@@ -756,8 +756,16 @@ input[type="range"] { width: 100%; accent-color: var(--green); margin: 12px 0 0;
 .mini-arm .safe rect { fill: var(--paper); stroke: var(--line-2); }
 .mini-arm .safe circle { fill: var(--sw-ok, #3f9b6a); }
 .mini-arm .safe text { font: 600 13px var(--mono); fill: var(--ink); letter-spacing: 0.08em; }
-dialog.lab-wide { width: min(1320px, 100vw - 32px); }
-.lab-wide .subtext { max-width: none; margin-bottom: 20px; }
+dialog.lab-wide { width: min(1720px, 100vw - 24px); max-height: 97dvh; }
+.lab-wide h2 { font-size: clamp(28px, 3vw, 36px); margin: 14px 0 6px; }
+.lab-wide .subtext { max-width: none; font-size: 16px; margin-bottom: 14px; }
+/* On larger screens the arm dialog fills almost the whole window and the sim takes all the space left. */
+@media (min-width: 721px) and (min-height: 560px) {
+  dialog.lab-wide[open] { height: 97dvh; display: flex; flex-direction: column; padding: 18px 26px 20px; }
+  .lab-wide #lab-content { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .lab-wide .arm-frame { flex: 1; min-height: 0; }
+  .lab-wide .arm-frame iframe { height: 100%; }
+}
 .arm-frame { position: relative; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #0f1512; }
 .arm-frame iframe { display: block; width: 100%; height: clamp(420px, calc(92dvh - 340px), 800px); border: 0; }
 .arm-frame.is-full { position: fixed; inset: 0; z-index: 10; border: 0; border-radius: 0; }
