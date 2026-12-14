@@ -20,13 +20,14 @@ Static files, no build step and no backend:
 
 The Code Mode project section opens **Code Mode on toy data**: the idea from the Black Forest Hackathon project, run against generated data in the browser.
 
-The playground has five experiments:
+The playground has six experiments (plus Code Mode, opened from the project section):
 
 1. **Request simulator** — sequential, parallel and batched requests on a timeline (an illustrative model).
 2. **Two games, two kinds of bot** — tic-tac-toe with exhaustive minimax (solved: it checks every possible game) and Connect Four with depth-limited minimax and alpha-beta pruning (estimated: it shows its score for every column). Both have hints and undo.
 3. **Pathfinding** — draw a maze and compare breadth-first search with A*.
 4. **Guided assistant** — prepared answers from the résumé; not a language model, nothing leaves the page.
 5. **SafeWindow check** — a small version of the HackSTEM 2026 project: GO, DELAY or NO-GO for a wind-farm task, from the challenge limits and six sample forecast days (`js/safewindow-data.mjs`). Plain rules, no AI; its answers match the original app's engine on all 972 start times.
+6. **Robot arm in 3D** — the KA:IGNITE 2026 build (3rd place, Robotics) as a three.js and physics simulation. It lives in its own repo, [sidag99/piezo-pizza-3d](https://github.com/sidag99/piezo-pizza-3d), which GitHub Pages serves at https://siddharth-agarwal.is-a.dev/piezo-pizza-3d/; the playground dialog frames that page, so a push to that repo updates the playground with no change here.
 
 The demos and games were built for this portfolio with help from AI coding assistants.
 

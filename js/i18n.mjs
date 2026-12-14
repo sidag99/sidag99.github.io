@@ -177,19 +177,19 @@ const PAGE_DE = {
   'Code Mode': 'Code Mode',
   'Keep the data out.': 'Daten draußen lassen.',
   'A small version of Code Mode for AnythingMCP, my team’s Black Forest Hackathon project. Ask an agent about toy orders and compare what reaches the model: whole tables, or the one answer a short script returns.': 'Eine kleine Version von Code Mode für AnythingMCP, dem Projekt meines Teams beim Black Forest Hackathon. Stellen Sie einem Agenten Fragen zu Spiel-Bestellungen und vergleichen Sie, was beim Modell ankommt: ganze Tabellen oder die eine Antwort, die ein kurzes Skript liefert.',
-  'Six things to try, starting with two of my hackathon projects. No accounts, no setup.': 'Sechs Dinge zum Ausprobieren, zuerst zwei meiner Hackathon-Projekte. Kein Konto, keine Einrichtung.',
+  'Seven things to try, starting with three of my hackathon projects. No accounts, no setup.': 'Sieben Dinge zum Ausprobieren, zuerst drei meiner Hackathon-Projekte. Kein Konto, keine Einrichtung.',
   'JavaScript': 'JavaScript',
   'MCP': 'MCP',
   'V8 sandbox': 'V8-Sandbox',
   'AI agents': 'KI-Agenten',
-  '0 / 6 experiments explored · Pick one to get started.': '0 / 6 Experimente ausprobiert · Wählen Sie eins aus.',
+  '0 / 7 experiments explored · Pick one to get started.': '0 / 7 Experimente ausprobiert · Wählen Sie eins aus.',
   'Robots, safety rules<br>and <em>local AI.</em>': 'Roboter, Sicherheitsregeln<br>und <em>lokale KI.</em>',
   'Three hackathon projects from autumn 2026, two of them with awards, and a browser extension that runs its AI model on the device.': 'Drei Hackathon-Projekte aus dem Herbst 2026, zwei davon ausgezeichnet, und eine Browser-Erweiterung, deren KI-Modell auf dem Gerät läuft.',
   'Dec 2026 · KA:IGNITE Hardware Hackathon, KIT nova · 3rd place, Robotics': 'Dez 2026 · KA:IGNITE Hardware Hackathon, KIT nova · 3. Platz, Robotik',
   'A robot arm that hands you the tool.': 'Ein Roboterarm, der Ihnen das Werkzeug reicht.',
   'Ask for a tool by voice. The arm finds it on a cluttered table, picks it up and lets go only when a hand is under it. I led arm control, voice and the safety layer: the arm moves only while a fresh “safe” signal is present, and AI only perceives while plain code makes every motion decision.':
     'Man verlangt ein Werkzeug per Sprache. Der Arm findet es auf einem vollen Tisch, greift es und lässt erst los, wenn eine Hand darunter ist. Ich habe Armsteuerung, Sprachsteuerung und die Sicherheitsschicht verantwortet: Der Arm bewegt sich nur, solange ein frisches „sicher“-Signal anliegt, und KI nimmt nur wahr, während einfacher Code jede Bewegung entscheidet.',
-  'Team of 4 · 48 hours · about 90 tests on a simulated arm · <a class="link" href="https://github.com/sidag99/ka-ignite-piezo-pizza" rel="noopener">Source on GitHub ↗</a>': 'Viererteam · 48 Stunden · rund 90 Tests an einem simulierten Arm · <a class="link" href="https://github.com/sidag99/ka-ignite-piezo-pizza" rel="noopener">Quellcode auf GitHub ↗</a>',
+  'Team of 4 · 48 hours · about 90 tests on a simulated arm · <button class="link" type="button" data-lab="arm">Try it in 3D</button> · <a class="link" href="https://github.com/sidag99/ka-ignite-piezo-pizza" rel="noopener">Source on GitHub ↗</a>': 'Viererteam · 48 Stunden · rund 90 Tests an einem simulierten Arm · <button class="link" type="button" data-lab="arm">In 3D ausprobieren</button> · <a class="link" href="https://github.com/sidag99/ka-ignite-piezo-pizza" rel="noopener">Quellcode auf GitHub ↗</a>',
   'Dec 2026 · HackSTEM, challenge by Siemens Energy · Most Innovative Use of AI': 'Dez 2026 · HackSTEM, Aufgabe von Siemens Energy · Most Innovative Use of AI',
   'SafeWindow: can this task go ahead?': 'SafeWindow: Kann diese Arbeit stattfinden?',
   'An assistant for wind-farm crews that answers GO, DELAY or NO-GO for a field task, with the reason and the next safe window. I built its core: a rule engine that checks 7 weather limits at every forecast step and also runs on the phone, offline, at the turbine. AI explains the verdict and understands spoken questions. It never makes the safety call.':
@@ -209,6 +209,12 @@ const PAGE_DE = {
   'Small experiments,<br><em>run in your browser.</em>': 'Kleine Experimente,<br><em>direkt im Browser.</em>',
   'Five things to try, from the request timing behind my backend work to a wind-farm safety check. No accounts, no setup.':
     'Fünf Experimente, vom Timing der Anfragen aus meiner Backend-Arbeit bis zu einer Sicherheitsprüfung für Windparks. Ohne Konto, ohne Einrichtung.',
+  'Robotics · 3D': 'Robotik · 3D',
+  'Ask the arm for a tool.': 'Fragen Sie den Arm nach einem Werkzeug.',
+  'A 3D simulation of my team’s KA:IGNITE robot arm, 3rd place in Robotics. Ask for one of 10 tools by button or voice, drag tools around the mat and hit the e-stop. The physics runs in your browser.':
+    'Eine 3D-Simulation des KA:IGNITE-Roboterarms meines Teams, 3. Platz in Robotik. Verlangen Sie eines von 10 Werkzeugen per Knopf oder Sprache, verschieben Sie Werkzeuge auf der Matte und drücken Sie den Not-Halt. Die Physik läuft in Ihrem Browser.',
+  'Open the simulation': 'Simulation öffnen',
+  'Try it in 3D': 'In 3D ausprobieren',
   'Safety rules': 'Sicherheitsregeln',
   'Can this task go ahead?': 'Kann die Arbeit beginnen?',
   'A small version of SafeWindow, my team’s award-winning HackSTEM project. Check a wind-farm task against sample forecast days. Plain code makes the call, no AI.':

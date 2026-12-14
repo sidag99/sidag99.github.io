@@ -50,8 +50,8 @@ $('#mini-c4').innerHTML = MINI.map(c => `<i class="${c}"></i>`).join('');
 
 /* ---------- lab dialog ---------- */
 const dialog = $('#lab-dialog'), content = $('#lab-content');
-const LABS = { codemode: codeModeLab, games: gamesLab, path: pathLab, requests: requestLab, ask: askLab, safewindow: safeWindowLab };
-const PLAYGROUND = ['safewindow', 'codemode', 'requests', 'games', 'path', 'ask'];
+const LABS = { codemode: codeModeLab, games: gamesLab, path: pathLab, requests: requestLab, ask: askLab, safewindow: safeWindowLab, arm: armLab };
+const PLAYGROUND = ['arm', 'safewindow', 'codemode', 'requests', 'games', 'path', 'ask'];
 const explored = new Set();
 let cleanup = () => {}, lastTrigger = null, currentLab = null;
 
@@ -755,6 +755,32 @@ function requestLab() {
   cleanup = () => cancelAnimationFrame(frame);
 }
 
+/* ---------- Robot arm: the KA:IGNITE build in 3D ---------- */
+// The simulation lives in its own repo (sidag99/piezo-pizza-3d) and deploys there; this dialog only frames it.
+const ARM_URL = 'https://siddharth-agarwal.is-a.dev/piezo-pizza-3d/';
+const ARM_REPO = 'https://github.com/sidag99/piezo-pizza-3d';
+
+function armLab() {
+  dialog.classList.add('lab-wide');
+  content.innerHTML = `
+    <h2 id="dialog-title">${tr('Ask the arm <em>for a tool.</em>', 'Fragen Sie den Arm <em>nach einem Werkzeug.</em>')}</h2>
+    <p class="subtext">${tr('A browser simulation of my team’s KA:IGNITE build, 3rd place in Robotics. Ask for a tool by button or voice, put a hand on the mat, hit the e-stop (or Space) and drag tools around. Click a camera inset to look through that camera. The pick poses were solved offline with the real arm’s inverse kinematics.',
+      'Eine Browser-Simulation unseres KA:IGNITE-Projekts, 3. Platz in Robotik. Verlangen Sie ein Werkzeug per Knopf oder Sprache, legen Sie eine Hand auf die Matte, drücken Sie den Not-Halt (oder die Leertaste) und verschieben Sie Werkzeuge. Ein Klick auf ein Kamerabild zeigt die Sicht dieser Kamera. Die Greifposen wurden vorab mit der inversen Kinematik des echten Arms berechnet. Die Simulation ist auf Englisch.')}</p>
+    <div class="arm-frame">
+      <span class="arm-loading" id="arm-loading">${tr('Loading the arm…', 'Arm wird geladen …')}</span>
+      <iframe id="arm-frame" src="${ARM_URL}" title="${tr('Robot arm simulation', 'Roboterarm-Simulation')}" allow="microphone; fullscreen" loading="eager"></iframe>
+    </div>
+    <div class="arm-meta">
+      <a class="link" href="${ARM_URL}" target="_blank" rel="noopener">${tr('Open full screen ↗', 'Im Vollbild öffnen ↗')}</a>
+      <a class="link" href="${ARM_REPO}" target="_blank" rel="noopener">${tr('Simulation source ↗', 'Quellcode der Simulation ↗')}</a>
+      <p class="muted">${tr('Voice uses your browser’s speech recognition, which may send audio to Google or Apple. Arm meshes by NormaCore (MIT).',
+        'Die Spracheingabe nutzt die Spracherkennung Ihres Browsers, die Audio an Google oder Apple senden kann. Arm-Modelle von NormaCore (MIT).')}</p>
+    </div>`;
+  const frame = $('#arm-frame');
+  frame.addEventListener('load', () => $('#arm-loading')?.remove(), { once: true });
+  cleanup = () => { frame.remove(); dialog.classList.remove('lab-wide'); };
+}
+
 /* ---------- SafeWindow: can this task go ahead? ---------- */
 // Result card follows the original app's phone layout and status colours; the controls use the site's own colours.
 const SW_VARS = {
@@ -956,6 +982,7 @@ const COMMANDS = [
   { title: ['Run Code Mode on toy data', 'Code Mode mit Spieldaten ausprobieren'], type: ['Experiment', 'Experiment'], keywords: 'agentic ai mcp sandbox tokens code mode ki agent', lab: 'codemode' },
   { title: ['Play Connect Four', 'Vier gewinnt spielen'], type: ['Experiment', 'Experiment'], keywords: 'game minimax alpha beta bot connect four estimated spiel geschätzt', lab: 'games', tab: 'c4' },
   { title: ['Play tic-tac-toe', 'Tic-Tac-Toe spielen'], type: ['Experiment', 'Experiment'], keywords: 'game minimax tic tac toe bot solved spiel gelöst', lab: 'games', tab: 'ttt' },
+  { title: ['Ask the robot arm for a tool', 'Den Roboterarm nach einem Werkzeug fragen'], type: ['Experiment', 'Experiment'], keywords: 'robot arm 3d simulation ka:ignite kit piezo pizza three.js physics voice e-stop roboter werkzeug', lab: 'arm' },
   { title: ['Check a wind-farm task', 'Windpark-Aufgabe prüfen'], type: ['Experiment', 'Experiment'], keywords: 'safewindow safety siemens hackstem weather go delay no-go rules sicherheit wetter regeln', lab: 'safewindow' },
   { title: ['Draw a maze', 'Labyrinth zeichnen'], type: ['Experiment', 'Experiment'], keywords: 'pathfinding bfs astar a* algorithms maze wegsuche algorithmen breitensuche', lab: 'path' },
   { title: ['Tune request performance', 'Request-Performance optimieren'], type: ['Experiment', 'Experiment'], keywords: 'backend network api java latency performance netzwerk latenz', lab: 'requests' },
