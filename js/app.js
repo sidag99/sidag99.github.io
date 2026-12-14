@@ -767,18 +767,48 @@ function armLab() {
     <p class="subtext">${tr('A browser simulation of my team’s KA:IGNITE build, 3rd place in Robotics. Ask for a tool by button or voice, put a hand on the mat, hit the e-stop (or Space) and drag tools around. Click a camera inset to look through that camera. The pick poses were solved offline with the real arm’s inverse kinematics.',
       'Eine Browser-Simulation unseres KA:IGNITE-Projekts, 3. Platz in Robotik. Verlangen Sie ein Werkzeug per Knopf oder Sprache, legen Sie eine Hand auf die Matte, drücken Sie den Not-Halt (oder die Leertaste) und verschieben Sie Werkzeuge. Ein Klick auf ein Kamerabild zeigt die Sicht dieser Kamera. Die Greifposen wurden vorab mit der inversen Kinematik des echten Arms berechnet. Die Simulation ist auf Englisch.')}</p>
     <div class="arm-frame">
+      <button class="arm-exit" type="button" id="arm-exit" hidden>✕ ${tr('Exit full screen', 'Vollbild beenden')}</button>
       <span class="arm-loading" id="arm-loading">${tr('Loading the arm…', 'Arm wird geladen …')}</span>
       <iframe id="arm-frame" src="${ARM_URL}" title="${tr('Robot arm simulation', 'Roboterarm-Simulation')}" allow="microphone; fullscreen" loading="eager"></iframe>
     </div>
     <div class="arm-meta">
-      <a class="link" href="${ARM_URL}" target="_blank" rel="noopener">${tr('Open full screen ↗', 'Im Vollbild öffnen ↗')}</a>
+      <button class="link" type="button" id="arm-full">${tr('Full screen', 'Vollbild')}</button>
+      <a class="link" href="${ARM_URL}" target="_blank" rel="noopener">${tr('Open in a new tab ↗', 'In neuem Tab öffnen ↗')}</a>
       <a class="link" href="${ARM_REPO}" target="_blank" rel="noopener">${tr('Simulation source ↗', 'Quellcode der Simulation ↗')}</a>
       <p class="muted">${tr('Voice uses your browser’s speech recognition, which may send audio to Google or Apple. Arm meshes by NormaCore (MIT).',
         'Die Spracheingabe nutzt die Spracherkennung Ihres Browsers, die Audio an Google oder Apple senden kann. Arm-Modelle von NormaCore (MIT).')}</p>
     </div>`;
   const frame = $('#arm-frame');
   frame.addEventListener('load', () => $('#arm-loading')?.remove(), { once: true });
-  cleanup = () => { frame.remove(); dialog.classList.remove('lab-wide'); };
+
+  // Full screen: the browser's own full screen where it exists (Esc also leaves it),
+  // otherwise (iPhone) the frame fills the window. Either way an exit button sits on top.
+  const box = $('.arm-frame'), full = $('#arm-full'), exit = $('#arm-exit');
+  const setFull = on => {
+    const was = box.classList.contains('is-full');
+    box.classList.toggle('is-full', on);
+    exit.hidden = !on;
+    if (was && !on) full.focus();
+  };
+  full.addEventListener('click', () => {
+    if (!document.fullscreenEnabled || !box.requestFullscreen) return setFull(true);
+    box.requestFullscreen().catch(() => setFull(true));
+    // Some embedded browsers never answer the request; fill the window instead.
+    setTimeout(() => { if (document.fullscreenElement !== box) setFull(true); }, 600);
+  });
+  exit.addEventListener('click', () => (document.fullscreenElement === box ? document.exitFullscreen() : setFull(false)));
+  const onFullscreen = () => setFull(document.fullscreenElement === box);
+  const onCancel = e => { if (box.classList.contains('is-full')) { e.preventDefault(); setFull(false); } };
+  document.addEventListener('fullscreenchange', onFullscreen);
+  dialog.addEventListener('cancel', onCancel);
+
+  cleanup = () => {
+    if (document.fullscreenElement === box) document.exitFullscreen().catch(() => {});
+    document.removeEventListener('fullscreenchange', onFullscreen);
+    dialog.removeEventListener('cancel', onCancel);
+    frame.remove();
+    dialog.classList.remove('lab-wide');
+  };
 }
 
 /* ---------- SafeWindow: can this task go ahead? ---------- */
