@@ -357,19 +357,55 @@
         <article class="lab-card full">
           <span class="card-meta"><span>Robotics · 3D</span><span class="mark" aria-hidden="true"></span></span>
           <span class="mini mini-arm" aria-hidden="true">
-            <svg viewBox="0 0 420 160">
-              <rect class="mat" x="96" y="118" width="300" height="26" rx="4"/>
-              <rect class="tool" x="150" y="108" width="46" height="9" rx="3"/><circle class="tool" cx="150" cy="112.5" r="8"/>
-              <rect class="tool alt" x="232" y="110" width="40" height="7" rx="3.5"/><rect class="tool" x="272" y="107" width="18" height="13" rx="3"/>
-              <rect class="tool" x="320" y="102" width="9" height="16" rx="2"/><rect class="tool alt" x="306" y="96" width="37" height="9" rx="3"/>
-              <path class="base" d="M30 144 L40 116 H76 L86 144 Z"/>
-              <line class="seg" x1="58" y1="110" x2="112" y2="34"/>
-              <line class="seg thin" x1="112" y1="34" x2="206" y2="62"/>
-              <circle class="joint" cx="58" cy="110" r="12"/><circle class="joint" cx="112" cy="34" r="8"/>
-              <rect class="grip" x="196" y="60" width="20" height="10" rx="3"/>
-              <rect class="finger" x="194" y="68" width="5" height="16" rx="2"/><rect class="finger" x="213" y="68" width="5" height="16" rx="2"/>
-              <rect class="held" x="190" y="80" width="34" height="7" rx="3"/>
-              <g class="safe"><rect x="300" y="18" width="96" height="28" rx="14"/><circle cx="318" cy="32" r="5"/><text x="330" y="37">SAFE</text></g>
+            <svg viewBox="0 0 460 168">
+              <defs>
+                <path id="arm-sd" d="M4 -5 H24 V-2 H55 L59 0 L55 2 H24 V5 H4 A4 4 0 0 1 0 1 V-1 A4 4 0 0 1 4 -5 Z"/>
+              </defs>
+              <ellipse class="shadow" cx="70" cy="151" rx="48" ry="4"/>
+              <polygon class="mat-edge" points="152,142 450,142 450,149 152,149"/>
+              <polygon class="mat" points="168,108 434,108 450,142 152,142"/>
+              <g transform="translate(180 119) scale(1 .62)">
+                <path class="tool alt" d="M14 -3.5 H54 A3.5 3.5 0 0 1 54 3.5 H14 Z"/>
+                <circle class="tool alt" cx="8" cy="0" r="10"/><rect class="hole" x="-4" y="-3.6" width="11" height="7.2" rx="1"/>
+                <circle class="tool alt" cx="58" cy="0" r="6"/><circle class="hole" cx="58" cy="0" r="2.6"/>
+              </g>
+              <g transform="translate(270 119) scale(1 .62)"><use class="slot" href="#arm-sd"/></g>
+              <g transform="translate(358 119) scale(1 .62)">
+                <path class="tool" d="M0 -2 L22 -5 L22 5 L0 2 Z"/>
+                <path class="tool-line" d="M22 0 L58 -8 M22 0 L58 8"/>
+                <circle class="tool ink" cx="22" cy="0" r="4.5"/>
+              </g>
+              <g transform="translate(206 134) scale(1 .62)">
+                <rect class="tool" x="12" y="-2.6" width="50" height="5.2" rx="2.6"/>
+                <rect class="tool ink" x="0" y="-9" width="14" height="18" rx="2.5"/>
+              </g>
+              <g transform="translate(336 134) scale(1 .62)">
+                <polygon class="tool alt" points="7,0 3.5,6.1 -3.5,6.1 -7,0 -3.5,-6.1 3.5,-6.1"/><circle class="hole" r="2.8"/>
+                <polygon class="tool alt" transform="translate(22 0)" points="7,0 3.5,6.1 -3.5,6.1 -7,0 -3.5,-6.1 3.5,-6.1"/><circle class="hole" cx="22" r="2.8"/>
+              </g>
+              <path class="trail" d="M298 114 C 300 92, 276 84, 252 88"/>
+              <circle class="trail-dot" cx="298" cy="114" r="3"/>
+              <rect class="base" x="36" y="139" width="68" height="10" rx="3"/>
+              <path class="base" d="M48 140 L55 114 H85 L92 140 Z"/>
+              <line class="seg" x1="70" y1="112" x2="118" y2="40"/>
+              <line class="seg thin" x1="118" y1="40" x2="212" y2="58"/>
+              <path class="cable" d="M83 121 L126 50 L205 66"/>
+              <line class="seg wrist" x1="212" y1="58" x2="212" y2="72"/>
+              <circle class="joint" cx="70" cy="112" r="13"/><circle class="pin" cx="70" cy="112" r="4"/>
+              <circle class="joint" cx="118" cy="40" r="10"/><circle class="pin" cx="118" cy="40" r="3"/>
+              <circle class="joint" cx="212" cy="58" r="7"/>
+              <g transform="translate(200 88)"><use class="tool alt" href="#arm-sd"/><path class="tool ink" d="M24 -2 H55 L59 0 L55 2 H24 Z"/></g>
+              <rect class="grip" x="196" y="70" width="32" height="8" rx="3"/>
+              <rect class="grip" x="196" y="76" width="6" height="17" rx="2"/><rect class="grip" x="222" y="76" width="6" height="17" rx="2"/>
+              <g class="say">
+                <path d="M294 14 H342 A14 14 0 0 1 342 42 H300 L290 50 L292 41.5 A14 14 0 0 1 294 14 Z"/>
+                <rect class="mic" x="291" y="20" width="7" height="12" rx="3.5"/>
+                <path class="mic-arc" d="M288 27.5 A6.5 6.5 0 0 0 301 27.5 M294.5 34 V37"/>
+                <rect class="wave" x="308" y="25" width="3" height="6" rx="1.5"/><rect class="wave" x="314" y="21" width="3" height="14" rx="1.5"/>
+                <rect class="wave" x="320" y="18" width="3" height="20" rx="1.5"/><rect class="wave" x="326" y="22" width="3" height="12" rx="1.5"/>
+                <rect class="wave" x="332" y="25" width="3" height="6" rx="1.5"/><rect class="wave" x="338" y="26.5" width="3" height="3" rx="1.5"/>
+              </g>
+              <g class="safe"><rect x="370" y="14" width="80" height="28" rx="14"/><circle cx="387" cy="28" r="5"/><text x="398" y="33">SAFE</text></g>
             </svg>
           </span>
           <h3>Ask the arm for a tool.</h3>

@@ -743,16 +743,29 @@ input[type="range"] { width: 100%; accent-color: var(--green); margin: 12px 0 0;
   --sw-go-ink: #7fc95a; --sw-delay-ink: #fcb900; --sw-nogo-ink: #ff6b6b; --sw-accent: #3fb6d6; }
 /* robot arm card and its simulation dialog */
 .lab-card.full { grid-column: 1 / -1; }
-.mini-arm svg { width: 100%; max-width: 460px; max-height: 168px; }
-.mini-arm .mat { fill: var(--sage); stroke: var(--line-2); }
+.mini-arm svg { width: 100%; max-width: 470px; max-height: 168px; overflow: visible; }
+.mini-arm .shadow { fill: var(--line); }
+.mini-arm .mat { fill: var(--sage); stroke: var(--line-2); stroke-linejoin: round; }
+.mini-arm .mat-edge { fill: var(--line-2); }
 .mini-arm .tool { fill: var(--wall); }
 .mini-arm .tool.alt { fill: var(--accent); }
+.mini-arm .tool.ink { fill: var(--ink); }
+.mini-arm .tool-line { fill: none; stroke: var(--wall); stroke-width: 5; stroke-linecap: round; }
+.mini-arm .hole { fill: var(--sage); }
+.mini-arm .slot { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0.7; }
+.mini-arm .trail { fill: none; stroke: var(--accent-soft); stroke-width: 2; stroke-dasharray: 3 5; stroke-linecap: round; }
+.mini-arm .trail-dot { fill: var(--accent-soft); }
 .mini-arm .base { fill: var(--green); }
-.mini-arm .seg { stroke: var(--green); stroke-width: 16; stroke-linecap: round; }
-.mini-arm .seg.thin { stroke-width: 11; }
+.mini-arm .seg { stroke: var(--green); stroke-width: 17; stroke-linecap: round; }
+.mini-arm .seg.thin { stroke-width: 12; }
+.mini-arm .seg.wrist { stroke-width: 8; }
+.mini-arm .cable { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: 0.85; }
 .mini-arm .joint { fill: var(--paper); stroke: var(--green); stroke-width: 4; }
-.mini-arm .grip, .mini-arm .finger { fill: var(--ink); }
-.mini-arm .held { fill: var(--accent); }
+.mini-arm .pin { fill: var(--green); }
+.mini-arm .grip { fill: var(--ink); }
+.mini-arm .say path:first-child { fill: var(--paper); stroke: var(--line-2); }
+.mini-arm .say .mic, .mini-arm .say .wave { fill: var(--green); }
+.mini-arm .say .mic-arc { fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; }
 .mini-arm .safe rect { fill: var(--paper); stroke: var(--line-2); }
 .mini-arm .safe circle { fill: var(--sw-ok, #3f9b6a); }
 .mini-arm .safe text { font: 600 13px var(--mono); fill: var(--ink); letter-spacing: 0.08em; }
