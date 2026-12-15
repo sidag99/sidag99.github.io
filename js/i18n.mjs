@@ -39,7 +39,7 @@ const PAGE_DE = {
   'Let’s talk': 'Kontakt',
 
   // hero
-  'Software, AI<br><em>and the odd robot arm.</em>': 'Software, KI<br><em>und ab und zu ein Roboterarm.</em>',
+  'AI agents, web&nbsp;apps<br><em>and the odd robot.</em>': 'KI-Agenten, Web-Apps<br><em>und ab und zu ein Roboter.</em>',
   'I’m Siddharth. I spent four years shipping a Jira-integrated SaaS product in Java, TypeScript and Vue.js. Now I build applied and agentic AI while studying Data Science at TU&nbsp;Darmstadt. In December 2026 two of my hackathon teams won awards, with a robot arm that hands over tools and a safety assistant for wind-farm crews.':
     'Ich bin Siddharth. Vier Jahre lang habe ich ein in Jira integriertes SaaS-Produkt mit Java, TypeScript und Vue.js entwickelt. Heute studiere ich Data Science an der TU&nbsp;Darmstadt und baue Anwendungen mit angewandter und agentischer KI. Im Dezember 2026 haben zwei meiner Hackathon-Teams Preise gewonnen, mit einem Roboterarm, der Werkzeug anreicht, und einem Sicherheitsassistenten für Windpark-Teams.',
   'Open to Werkstudent roles and internships in Germany': 'Offen für Werkstudentenstellen und Praktika in Deutschland',
@@ -282,7 +282,7 @@ const ATTR_DE = {
   'Results': 'Ergebnisse'
 };
 
-const TITLE = { en: 'Siddharth Agarwal · Software & AI', de: 'Siddharth Agarwal · Software & KI' };
+const TITLE = { en: 'Siddharth Agarwal · AI agents & web apps', de: 'Siddharth Agarwal · KI-Agenten & Web-Apps' };
 const ATTRS = ['aria-label', 'placeholder'];
 const normalize = s => s.replace(/\s+/g, ' ').trim();
 let originals = null;
