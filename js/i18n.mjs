@@ -162,10 +162,11 @@ const PAGE_DE = {
 
   // recent projects
   'Recent projects': 'Aktuelle Projekte',
-  'Oct 2026 · Black Forest Hackathon, challenge by KOCH Freiburg GmbH · 5th of 14': 'Okt 2026 · Black Forest Hackathon, Aufgabe von KOCH Freiburg GmbH · Platz 5 von 14',
+  'Oct 2026 · Black Forest Hackathon, challenge by KOCH Freiburg GmbH': 'Okt 2026 · Black Forest Hackathon, Aufgabe von KOCH Freiburg GmbH',
   'Code Mode for AnythingMCP.': 'Code Mode für AnythingMCP.',
   'A sandbox for AnythingMCP, an open-source MCP gateway. Instead of pulling whole tables into its context, the agent writes a short script that runs next to the data in an isolated V8 sandbox, and only the answer goes back: 41 bytes instead of 1.69 MB on one benchmark query. The sandbox gets the user’s own permissions and nothing more. I broke down the challenge with the team, steered the build and debugged it to a working demo.': 'Eine Sandbox für AnythingMCP, ein Open-Source-MCP-Gateway. Statt ganze Tabellen in seinen Kontext zu laden, schreibt der Agent ein kurzes Skript, das in einer isolierten V8-Sandbox direkt bei den Daten läuft, und nur die Antwort geht zurück: 41 Bytes statt 1,69 MB bei einer Benchmark-Abfrage. Die Sandbox bekommt genau die Rechte des Nutzers, mehr nicht. Ich habe die Aufgabe mit dem Team zerlegt, die Umsetzung gesteuert und sie bis zur funktionierenden Demo debuggt.',
-  'Team of 5 · 3 days · ': 'Fünferteam · 3 Tage · ',
+  'Team of 5 · 3 days · 5th of 14 · <button class="link" type="button" data-lab="codemode">Try it on toy data</button> · <a class="link" href="https://github.com/sidag99/anythingmcp" rel="noopener">Source on GitHub ↗</a>':
+    'Fünferteam · 3 Tage · Platz 5 von 14 · <button class="link" type="button" data-lab="codemode">Mit Spieldaten ausprobieren</button> · <a class="link" href="https://github.com/sidag99/anythingmcp" rel="noopener">Quellcode auf GitHub ↗</a>',
   'Try it on toy data': 'Mit Spieldaten ausprobieren',
   'Agent sandbox': 'Agenten-Sandbox',
   'Raw tool output': 'Rohe Tool-Ausgabe',
@@ -236,7 +237,7 @@ const PAGE_DE = {
     '<strong>Siegerprototyp zur Authentifizierung am Geldautomaten · Smart India Hackathon 2020</strong><br>Erster Platz für die Aufgabe NH447 von NCR Corporation, mit einer PIN-Eingabe für Geldautomaten, die per Handgesten gesteuert wird.',
   'Along the way': 'Mein Weg',
   'Three hackathons': 'Drei Hackathons',
-  'HackSTEM, Most Innovative Use of AI · KA:IGNITE, 3rd in Robotics · Black Forest, 5th of 14': 'HackSTEM, Preis für den innovativsten KI-Einsatz · KA:IGNITE, 3. Platz Robotik · Black Forest, 5. von 14',
+  'HackSTEM, Most Innovative Use of AI · KA:IGNITE, 3rd in Robotics · Black Forest Hackathon': 'HackSTEM, Preis für den innovativsten KI-Einsatz · KA:IGNITE, 3. Platz Robotik · Black Forest Hackathon',
   '2025 — now': '2025 — heute',
   'MSc, Computer Science': 'M.Sc. Informatik',
   'TU Darmstadt · Data Science focus': 'TU Darmstadt · Schwerpunkt Data Science',
