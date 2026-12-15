@@ -39,14 +39,13 @@ const PAGE_DE = {
   'Let’s talk': 'Kontakt',
 
   // hero
-  'Full-stack engineer.<br><em>Curious by default.</em>': 'Full-Stack-Entwickler.<br><em>Neugierig aus Prinzip.</em>',
+  'Software, AI<br><em>and the odd robot arm.</em>': 'Software, KI<br><em>und ab und zu ein Roboterarm.</em>',
   'I’m Siddharth. I spent four years shipping a Jira-integrated SaaS product in Java, TypeScript and Vue.js. Now I build applied and agentic AI while studying Data Science at TU&nbsp;Darmstadt. In December 2026 two of my hackathon teams won awards, with a robot arm that hands over tools and a safety assistant for wind-farm crews.':
     'Ich bin Siddharth. Vier Jahre lang habe ich ein in Jira integriertes SaaS-Produkt mit Java, TypeScript und Vue.js entwickelt. Heute studiere ich Data Science an der TU&nbsp;Darmstadt und baue Anwendungen mit angewandter und agentischer KI. Im Dezember 2026 haben zwei meiner Hackathon-Teams Preise gewonnen, mit einem Roboterarm, der Werkzeug anreicht, und einem Sicherheitsassistenten für Windpark-Teams.',
   'Open to Werkstudent roles and internships in Germany': 'Offen für Werkstudentenstellen und Praktika in Deutschland',
   'Explore my work': 'Meine Arbeit ansehen',
   'Enter the playground': 'Zu den Experimenten',
   'Download résumé ↓': 'Lebenslauf herunterladen (EN) ↓',
-  'THE PERSONAL LAB': 'DAS PERSÖNLICHE LABOR',
   'BUILD': 'BAUEN',
   'TEST': 'TESTEN',
   'SHIP': 'RELEASE',
@@ -227,10 +226,9 @@ const PAGE_DE = {
     '<a class="link" href="https://github.com/sidag99/sidag99.github.io" rel="noopener">Quellcode auf GitHub</a>',
 
   // about
-  'An engineer.<br>A student. <em>A tinkerer.</em>': 'Entwickler.<br>Student. <em>Tüftler.</em>',
-  'I like the part of engineering where a product gets noticeably better for the people using it.': 'Mich reizt der Teil der Entwicklung, in dem ein Produkt für seine Nutzer spürbar besser wird.',
-  'A page that loads faster, a migration nobody has to think about afterwards, an AI feature that saves someone real work instead of just demoing well. That’s what four years on AIO Tests taught me to care about.':
-    'Eine Seite, die schneller lädt, eine Migration, über die danach niemand mehr nachdenken muss, eine KI-Funktion, die echte Arbeit spart, statt nur in der Demo zu glänzen. Darauf zu achten, haben mich vier Jahre an AIO Tests gelehrt.',
+  'Many fields,<br><em>one way of working.</em>': 'Viele Felder,<br><em>eine Arbeitsweise.</em>',
+  'At AIO Tests I cared most about changes users could feel: a page that loads faster, a migration nobody has to think about afterwards, an AI feature that saves real work instead of just demoing well.':
+    'Bei AIO Tests war mir am wichtigsten, was Nutzer spüren: eine Seite, die schneller lädt, eine Migration, über die danach niemand mehr nachdenken muss, eine KI-Funktion, die echte Arbeit spart, statt nur in der Demo zu glänzen.',
   'Today I’m doing an MSc in Computer Science with a Data Science focus at TU&nbsp;Darmstadt, and exploring applied and agentic AI alongside it. At hackathons I’ve built everything from a gesture-controlled ATM PIN pad to a sandbox for AI agents and a robot arm that hands over tools.':
     'Heute mache ich meinen Master in Informatik mit Schwerpunkt Data Science an der TU&nbsp;Darmstadt und beschäftige mich nebenher mit angewandter und agentischer KI. Bei Hackathons habe ich schon alles Mögliche gebaut, von einer gestengesteuerten PIN-Eingabe für Geldautomaten über eine Sandbox für KI-Agenten bis zu einem Roboterarm, der Werkzeug anreicht.',
   'The full story, in one PDF ↓': 'Die ganze Geschichte als PDF (Englisch) ↓',
@@ -283,7 +281,7 @@ const ATTR_DE = {
   'Results': 'Ergebnisse'
 };
 
-const TITLE = { en: 'Siddharth Agarwal · Engineer & personal lab', de: 'Siddharth Agarwal · Entwickler & persönliches Labor' };
+const TITLE = { en: 'Siddharth Agarwal · Software & AI', de: 'Siddharth Agarwal · Software & KI' };
 const ATTRS = ['aria-label', 'placeholder'];
 const normalize = s => s.replace(/\s+/g, ' ').trim();
 let originals = null;
