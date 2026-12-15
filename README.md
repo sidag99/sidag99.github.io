@@ -27,8 +27,6 @@ The playground has four experiments (plus Code Mode, opened from the project sec
 3. **Request simulator** — sequential, parallel and batched requests on a timeline (an illustrative model).
 4. **Guided assistant** — prepared answers from the résumé; not a language model, nothing leaves the page.
 
-The demos were built for this portfolio with help from AI coding assistants.
-
 ## Run locally
 
 ```sh
