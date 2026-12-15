@@ -106,7 +106,6 @@ const PAGE_DE = {
   // work
   'Experience': 'Berufserfahrung',
   'From the interface<br>to the <em>database.</em>': 'Von der Oberfläche<br>bis zur <em>Datenbank.</em>',
-  'Four years building B2B software at Navarambh, and an internship in test automation before that.': 'Vier Jahre B2B-Software bei Navarambh, davor ein Praktikum in der Testautomatisierung.',
   'Jul 2021 — Oct 2025': 'Jul 2021 — Okt 2025',
   'Navarambh Software Pvt. Ltd. · India': 'Navarambh Software Pvt. Ltd. · Indien',
   'AIO Tests is a test management app that runs inside Jira, listed on the Atlassian Marketplace. QA teams use it to write test cases (including with AI), run test cycles, track defects and report on testing without leaving Jira.':
@@ -129,7 +128,6 @@ const PAGE_DE = {
   'Wrote end-to-end Selenium suites in Java that widened test coverage.': 'End-to-End-Testsuiten mit Selenium in Java geschrieben, die die Testabdeckung erweitert haben.',
   'Interviewed 20+ candidates and mentored the next group of interns on test automation.': 'Über 20 Bewerbungsgespräche geführt und die nächste Praktikantengruppe in Testautomatisierung betreut.',
   'Jan — Jun 2021 · India': 'Jan — Jun 2021 · Indien',
-  'Experience and metrics from my résumé. Employer source code isn’t published here.': 'Erfahrung und Kennzahlen stammen aus meinem Lebenslauf. Quellcode meines Arbeitgebers wird hier nicht veröffentlicht.',
 
   // code mode
   'Featured project': 'Aktuelles Projekt',
@@ -177,14 +175,11 @@ const PAGE_DE = {
   'Code Mode': 'Code Mode',
   'Keep the data out.': 'Daten draußen lassen.',
   'A small version of Code Mode for AnythingMCP, my team’s Black Forest Hackathon project. Ask an agent about toy orders and compare what reaches the model: whole tables, or the one answer a short script returns.': 'Eine kleine Version von Code Mode für AnythingMCP, dem Projekt meines Teams beim Black Forest Hackathon. Stellen Sie einem Agenten Fragen zu Spiel-Bestellungen und vergleichen Sie, was beim Modell ankommt: ganze Tabellen oder die eine Antwort, die ein kurzes Skript liefert.',
-  'Seven things to try, starting with three of my hackathon projects. No accounts, no setup.': 'Sieben Dinge zum Ausprobieren, zuerst drei meiner Hackathon-Projekte. Kein Konto, keine Einrichtung.',
   'JavaScript': 'JavaScript',
   'MCP': 'MCP',
   'V8 sandbox': 'V8-Sandbox',
   'AI agents': 'KI-Agenten',
-  '0 / 7 experiments explored · Pick one to get started.': '0 / 7 Experimente ausprobiert · Wählen Sie eins aus.',
   'Robots, safety rules<br>and <em>local AI.</em>': 'Roboter, Sicherheitsregeln<br>und <em>lokale KI.</em>',
-  'Three hackathon projects from autumn 2026, two of them with awards, and a browser extension that runs its AI model on the device.': 'Drei Hackathon-Projekte aus dem Herbst 2026, zwei davon ausgezeichnet, und eine Browser-Erweiterung, deren KI-Modell auf dem Gerät läuft.',
   'Dec 2026 · KA:IGNITE Hardware Hackathon, KIT nova · 3rd place, Robotics': 'Dez 2026 · KA:IGNITE Hardware Hackathon, KIT nova · 3. Platz, Robotik',
   'A robot arm that hands you the tool.': 'Ein Roboterarm, der Ihnen das Werkzeug reicht.',
   'Ask for a tool by voice. The arm finds it on a cluttered table, picks it up and lets go only when a hand is under it. I led arm control, voice and the safety layer: the arm moves only while a fresh “safe” signal is present, and AI only perceives while plain code makes every motion decision.':
@@ -207,8 +202,6 @@ const PAGE_DE = {
 
   // playground
   'Small experiments,<br><em>run in your browser.</em>': 'Kleine Experimente,<br><em>direkt im Browser.</em>',
-  'Five things to try, from the request timing behind my backend work to a wind-farm safety check. No accounts, no setup.':
-    'Fünf Experimente, vom Timing der Anfragen aus meiner Backend-Arbeit bis zu einer Sicherheitsprüfung für Windparks. Ohne Konto, ohne Einrichtung.',
   'Robotics · 3D': 'Robotik · 3D',
   'Ask the arm for a tool.': 'Fragen Sie den Arm nach einem Werkzeug.',
   'A 3D simulation of my team’s KA:IGNITE robot arm, 3rd place in Robotics. Ask for one of 10 tools by button or voice, drag tools around the mat and hit the e-stop. The physics runs in your browser.':
@@ -224,30 +217,22 @@ const PAGE_DE = {
   'Where does the waiting happen?': 'Wo entsteht die Wartezeit?',
   'Change the workload and request strategy, then watch an interface get its data.': 'Ändern Sie Datenmenge und Request-Strategie und sehen Sie zu, wie eine Oberfläche ihre Daten lädt.',
   'Tune the requests': 'Requests optimieren',
-  'Game AI': 'Spiel-KI',
-  'Two games, two kinds of bot.': 'Zwei Spiele, zwei Arten von Bot.',
-  'Tic-tac-toe, solved completely. Connect Four, too big to solve, so its bot estimates. Both show their reasoning.': 'Tic-Tac-Toe, vollständig gelöst. Vier gewinnt, zu groß zum Lösen, also schätzt der Bot. Beide zeigen, wie sie denken.',
-  'Play the games': 'Jetzt spielen',
-  'Algorithms': 'Algorithmen',
-  'Find a way through.': 'Finden Sie den Weg.',
-  'Draw a maze and watch breadth-first search and A* race for the shortest path.': 'Zeichnen Sie ein Labyrinth und sehen Sie zu, wie Breitensuche und A* um den kürzesten Weg wetteifern.',
-  'Open the maze': 'Labyrinth öffnen',
   'Guided assistant': 'Geführter Assistent',
   'What does Siddharth build?': 'Was baut Siddharth?',
   '✳ Glad you asked.': '✳ Gute Frage.',
   'Meet the engineer.': 'Lernen Sie mich kennen.',
   'Ask about my experience, AI work and skills. Prepared answers drawn from my résumé.': 'Fragen Sie nach meiner Erfahrung, meiner KI-Arbeit und meinen Fähigkeiten. Vorbereitete Antworten aus meinem Lebenslauf.',
   'Ask a question': 'Frage stellen',
-  'Built with help from AI coding tools. The experiments run in your browser. The assistant uses prepared résumé answers. <a class="link" href="https://github.com/sidag99/sidag99.github.io" rel="noopener">Source on GitHub</a>':
-    'Mit Hilfe von KI-Coding-Tools entwickelt. Die Experimente laufen im Browser. Der Assistent nutzt vorbereitete Antworten aus meinem Lebenslauf. <a class="link" href="https://github.com/sidag99/sidag99.github.io" rel="noopener">Quellcode auf GitHub</a>',
+  '<a class="link" href="https://github.com/sidag99/sidag99.github.io" rel="noopener">Source on GitHub</a>':
+    '<a class="link" href="https://github.com/sidag99/sidag99.github.io" rel="noopener">Quellcode auf GitHub</a>',
 
   // about
   'An engineer.<br>A student. <em>A tinkerer.</em>': 'Entwickler.<br>Student. <em>Tüftler.</em>',
   'I like the part of engineering where a product gets noticeably better for the people using it.': 'Mich reizt der Teil der Entwicklung, in dem ein Produkt für seine Nutzer spürbar besser wird.',
   'A page that loads faster, a migration nobody has to think about afterwards, an AI feature that saves someone real work instead of just demoing well. That’s what four years on AIO Tests taught me to care about.':
     'Eine Seite, die schneller lädt, eine Migration, über die danach niemand mehr nachdenken muss, eine KI-Funktion, die echte Arbeit spart, statt nur in der Demo zu glänzen. Darauf zu achten, haben mich vier Jahre an AIO Tests gelehrt.',
-  'Today I’m doing an MSc in Computer Science with a Data Science focus at TU&nbsp;Darmstadt, and exploring applied and agentic AI alongside it. I also love hackathons: an unfamiliar problem, a new team and a deadline measured in days. So far they’ve had me build everything from a gesture-controlled ATM PIN pad to a sandbox for AI agents and a robot arm that hands over tools.':
-    'Heute mache ich meinen Master in Informatik mit Schwerpunkt Data Science an der TU&nbsp;Darmstadt und beschäftige mich nebenher mit angewandter und agentischer KI. Außerdem liebe ich Hackathons: ein unbekanntes Problem, ein neues Team und eine Deadline, die in Tagen gemessen wird. Dabei habe ich schon alles Mögliche gebaut, von einer gestengesteuerten PIN-Eingabe für Geldautomaten über eine Sandbox für KI-Agenten bis zu einem Roboterarm, der Werkzeug anreicht.',
+  'Today I’m doing an MSc in Computer Science with a Data Science focus at TU&nbsp;Darmstadt, and exploring applied and agentic AI alongside it. At hackathons I’ve built everything from a gesture-controlled ATM PIN pad to a sandbox for AI agents and a robot arm that hands over tools.':
+    'Heute mache ich meinen Master in Informatik mit Schwerpunkt Data Science an der TU&nbsp;Darmstadt und beschäftige mich nebenher mit angewandter und agentischer KI. Bei Hackathons habe ich schon alles Mögliche gebaut, von einer gestengesteuerten PIN-Eingabe für Geldautomaten über eine Sandbox für KI-Agenten bis zu einem Roboterarm, der Werkzeug anreicht.',
   'The full story, in one PDF ↓': 'Die ganze Geschichte als PDF (Englisch) ↓',
   '<strong>Winning ATM authentication prototype · Smart India Hackathon 2020</strong><br>First place for NCR Corporation’s problem statement NH447, with an ATM PIN entry system controlled by hand gestures.':
     '<strong>Siegerprototyp zur Authentifizierung am Geldautomaten · Smart India Hackathon 2020</strong><br>Erster Platz für die Aufgabe NH447 von NCR Corporation, mit einer PIN-Eingabe für Geldautomaten, die per Handgesten gesteuert wird.',
@@ -283,7 +268,7 @@ const PAGE_DE = {
 
   // dialogs
   'The personal lab': 'Das persönliche Labor',
-  'Follow your <em>curiosity.</em>': 'Folgen Sie Ihrer <em>Neugier.</em>',
+  'Search the <em>site.</em>': 'Die Seite <em>durchsuchen.</em>',
   '↑ ↓ to move · Enter to open · Esc to close': '↑ ↓ zum Wechseln · Enter zum Öffnen · Esc zum Schließen'
 };
 
@@ -294,7 +279,7 @@ const ATTR_DE = {
   'Close experiment': 'Experiment schließen',
   'Close quick navigation': 'Schnellnavigation schließen',
   'Search sections and experiments': 'Abschnitte und Experimente durchsuchen',
-  'Try games, AI, backend…': 'Zum Beispiel Spiele, KI, Backend …',
+  'Try robotics, AI, backend…': 'Zum Beispiel Robotik, KI, Backend …',
   'Results': 'Ergebnisse'
 };
 
